@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouvre ta boutique en ligne</title>
+<style>
+:root{--navy:#1f3864;--pale:#eef3fb;--grey:#6a6a6a;--ok:#1e7a3c;--ko:#b3261e;--warn:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#eef1f6;color:#222;line-height:1.4}
+header.top{background:var(--navy);color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;position:sticky;top:0;z-index:30}
+header.top h1{font-size:18px;margin:0;flex:1 1 200px}
+header.top .pill{background:rgba(255,255,255,.15);border-radius:20px;padding:3px 12px;font-size:14px;white-space:nowrap}
+.steps{display:flex;gap:4px;padding:8px 18px;background:#fff;border-bottom:1px solid #d6dbe6;flex-wrap:wrap}
+.steps div{flex:1 1 110px;text-align:center;font-size:13px;padding:6px 4px;border-radius:6px;background:#eceff5;color:#555}
+.steps div.on{background:var(--navy);color:#fff;font-weight:700}
+.steps div.done{background:#d8ecdf;color:#1e5a31}
+main{max-width:1500px;margin:0 auto;padding:14px 18px 60px}
+.wrap{display:grid;grid-template-columns:minmax(380px,.8fr) minmax(480px,1.2fr);gap:18px;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.panel h2{margin:0 0 4px;font-size:20px;color:var(--navy)}
+.lead{color:var(--grey);font-size:14px;margin:0 0 8px}
+.block{border-top:1px solid #e5e8ef;padding:12px 0 6px}
+.block h3{margin:0 0 2px;font-size:16px}
+.chip{display:inline-block;background:var(--pale);color:var(--navy);font-size:12px;padding:1px 9px;border-radius:12px;margin-left:6px;font-weight:600;vertical-align:middle}
+.hint{font-size:13px;color:var(--grey);margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opts.cols2{grid-template-columns:1fr 1fr}
+.opts.cols3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:560px){.opts.cols2,.opts.cols3{grid-template-columns:1fr}}
+.opt{border:2px solid #d4d9e5;border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+.opt:hover{border-color:#8aa0cf}
+.opt.sel{border-color:var(--navy);background:var(--pale);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt small{display:block;color:var(--grey);font-size:12px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:3px;vertical-align:-2px;border:1px solid #0003}
+.count{font-size:13px;font-weight:700;color:var(--navy)}
+textarea{font:inherit;width:100%;border:2px solid #d4d9e5;border-radius:8px;padding:8px;min-height:70px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--navy)}
+.cc{font-size:12px;color:var(--grey);text-align:right}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+button.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer}
+button.btn:hover{background:#2c4d88}
+button.btn.sec{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.msg{color:var(--ko);font-size:14px;min-height:20px}
+.sticky{position:sticky;top:104px}
+.tb{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--grey)}
+.tb button[data-v]{border:1px solid #b8bfcf;background:#fff;border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit}
+.tb button[data-v].on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.browser{border:1px solid #b8bfcf;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.bar{background:#dfe3ec;padding:6px 10px;font-size:12px;color:#444;display:flex;gap:8px;align-items:center}
+.bar .dots{letter-spacing:2px;color:#999}
+.bar .url{background:#fff;border-radius:12px;padding:2px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewport{max-height:calc(100vh - 190px);overflow:auto;background:#cfd4de}
+/* ======= LE SITE ======= */
+.site{--bg:#f4f4f4;--sf:#fff;--tx:#222;--ac:#444;--ac2:#888;--r:6px;--ff:Arial,sans-serif;--tt:none;--ls:0;--on:#fff;--mut:#6b6b6b;
+ background:var(--bg);color:var(--tx);font-family:var(--ff);font-size:13px;min-height:480px;margin:0 auto;position:relative}
+.site.m{max-width:360px}
+.site .strip{background:var(--ac2);color:var(--on);text-align:center;padding:6px 10px;font-weight:700;font-size:12.5px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.site .strip.grad{background:linear-gradient(90deg,var(--ac),var(--ac2));color:var(--hdt)}
+.site .strip.thin{font-size:11px;padding:3px 8px;font-weight:600}
+.site .strip.double{justify-content:space-between}
+.site .strip .mq{display:inline-block;white-space:nowrap;animation:mq 9s linear infinite}
+.site .strip.run{overflow:hidden;display:block}
+@keyframes mq{from{transform:translateX(60%)}to{transform:translateX(-100%)}}
+.site .strip .cd{background:#0004;border-radius:4px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.site .strip .sb{background:var(--hdt);color:var(--ac);border-radius:var(--r);padding:2px 10px;font-size:12px}
+.site .hdrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:10px 14px;background:var(--ac);color:var(--hdt)}
+.site.m .hdrow{grid-template-columns:auto 1fr;gap:8px}
+.site.m .hdrow .srch{grid-column:1/3;order:3}
+.site .logo{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px;text-transform:var(--tt);letter-spacing:var(--ls)}
+.site .logo .dot{width:30px;height:30px;border-radius:50%;background:var(--ac2);display:grid;place-items:center;font-size:16px}
+.site .logo .mono{width:34px;height:34px;border-radius:var(--r);background:var(--ac2);color:var(--on);display:grid;place-items:center;font-size:15px;font-weight:900;letter-spacing:0}
+.site .logo.spaced{letter-spacing:4px;font-weight:600}
+.site .logo small{display:block;font-weight:400;font-size:10px;letter-spacing:0;text-transform:none;opacity:.85}
+.site .srch{background:var(--sf);color:var(--mut);border-radius:calc(var(--r)*2);padding:7px 12px;font-size:12.5px;position:relative;min-width:0}
+.site .srch.icon{background:transparent;color:var(--hdt);text-align:right;padding:0;font-size:18px}
+.site .srch .sug{display:block;color:var(--mut);margin-top:4px;padding:3px 0 0;border-top:1px solid #0001;font-size:11px}
+.site .srch .flt{float:right;background:var(--bg);border-radius:10px;padding:0 8px;font-size:11px;color:var(--tx)}
+.site .acts{display:flex;gap:10px;align-items:center;font-size:12.5px;white-space:nowrap}
+.site .acts b{background:var(--ac2);color:var(--on);border-radius:10px;padding:0 6px;font-size:11px}
+.site .menubar{display:flex;gap:2px;background:var(--sf);border-bottom:1px solid #0001;padding:0 8px;flex-wrap:wrap;position:relative}
+.site.m .menubar.hm{display:none}
+.site .menubar a{padding:9px 10px;font-weight:700;font-size:12.5px;text-transform:var(--tt);letter-spacing:var(--ls);color:var(--tx)}
+.site .menubar a.on{color:var(--ac2);border-bottom:3px solid var(--ac2)}
+.site .menubar.tight a{padding:9px 3px;font-size:9px;letter-spacing:0}
+.site .mega{position:absolute;left:8px;right:8px;top:100%;background:var(--sf);color:var(--tx);box-shadow:0 8px 16px #0003;padding:10px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;z-index:4;border-radius:0 0 var(--r) var(--r)}
+.site .mega b{font-size:12px;display:block;margin-bottom:2px;color:var(--ac2)}
+.site .mega span{display:block;font-size:12px;color:var(--mut)}
+.site.m .mega{display:none}
+.site .burger{display:none;padding:9px 12px;font-weight:700;background:var(--sf);border-bottom:1px solid #0001}
+.site.m .burger{display:block}
+.site .burger.desk{display:block}
+.site .ph0{border:2px dashed #0003;border-radius:var(--r);color:var(--mut);text-align:center;padding:6px;font-size:12px;background:#ffffff55}
+.site .hero{margin:12px 14px;border-radius:calc(var(--r)*1.5);overflow:hidden;position:relative;color:var(--hdt)}
+.site .hero.a{background:linear-gradient(120deg,var(--ac),var(--ac2));display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:20px 22px;gap:10px;min-height:170px}
+.site.m .hero.a{grid-template-columns:1fr;padding:14px}
+.site .hero h2{margin:0 0 6px;font-size:24px;line-height:1.1;text-transform:var(--tt);letter-spacing:var(--ls)}
+.site.m .hero h2{font-size:19px}
+.site .hero p{margin:0 0 10px;opacity:.95}
+.site .cta{display:inline-block;background:var(--hdt);color:var(--ac);border:0;border-radius:calc(var(--r)*1.5);padding:8px 16px;font-weight:800;font-family:var(--ff);font-size:13px}
+.site .btnsite{background:var(--ac2);color:var(--on);border:0;border-radius:var(--r);padding:10px 16px;font-weight:800;font-family:var(--ff);font-size:14px}
+.site .hero .big{font-size:80px;text-align:center;filter:drop-shadow(0 6px 8px #0005)}
+.site .hero.b{background:linear-gradient(120deg,var(--ac2),var(--ac));padding:26px;text-align:center;min-height:130px}
+.site .hero.b .dots{margin-top:8px;letter-spacing:3px;font-size:10px}
+.site .hero.c{background:#000;min-height:190px;display:grid;place-items:center;font-size:20px}
+.site .hero.d{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 14px;color:var(--tx)}
+.site.m .hero.d{grid-template-columns:1fr 1fr}
+.site .hero.d div{background:var(--sf);border-radius:var(--r);padding:12px 4px;text-align:center;font-weight:700;border:1px solid #0001}
+.site .hero.d span{display:block;font-size:28px}
+.site .hero.e{background:var(--sf);color:var(--tx);text-align:center;padding:26px;border:1px solid #0001}
+.site .hero.e h2{font-weight:300;font-size:26px}
+.site h4{margin:10px 14px 6px;font-size:15px;text-transform:var(--tt);letter-spacing:var(--ls)}
+.site .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px}
+.site.m .pgrid{grid-template-columns:1fr 1fr}
+.site .pc{background:var(--sf);border-radius:var(--r);overflow:hidden;border:1px solid #0001;text-align:left}
+.site .pimg{aspect-ratio:1/1;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,var(--bg),#00000014);position:relative;overflow:hidden}
+.site .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.site .pc .bd{position:absolute;top:6px;left:6px;background:var(--ac2);color:var(--on);font-size:10px;font-weight:800;padding:1px 7px;border-radius:10px}
+.site .pc .tx{padding:7px 9px}
+.site .pc .tx b{display:block;font-size:12.5px}
+.site .pc .tx i{font-style:normal;font-weight:800;color:var(--ac2)}
+.site .pc.list{display:grid;grid-template-columns:70px 1fr}
+.site .pc.btn .tx .bb{display:block;margin-top:5px;background:var(--ac);color:var(--hdt);text-align:center;border-radius:var(--r);padding:3px;font-size:11px;font-weight:700}
+.site .rea{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px}
+.site.m .rea{grid-template-columns:1fr}
+.site .rea div{background:var(--sf);border-radius:var(--r);padding:8px;font-size:12px;text-align:center;border:1px solid #0001}
+.site .rea.line{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;color:var(--mut)}
+.site .rea.line div{background:none;border:0;padding:0}
+.site .rea.cards div{box-shadow:0 2px 6px #0002;border:0}
+.site .foot{background:var(--ac);color:var(--hdt);padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;margin-top:10px}
+.site .foot b{flex:1 0 100%;opacity:.7;font-weight:600}
+.site .empty{color:var(--mut);font-style:italic;padding:6px 14px;font-size:12px}
+.site .pf{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 14px}
+.site.m .pf{grid-template-columns:1fr}
+.site .gal .pimg{border-radius:var(--r)}
+.site .th{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.site .th .pimg{font-size:22px;aspect-ratio:1}
+.site .crumb{color:var(--mut);font-size:11px;padding:8px 14px 0}
+.site .price{font-size:22px;font-weight:900;color:var(--ac2)}
+.site .stars{color:#f5a623;font-size:13px}
+.site .box{background:var(--sf);border-radius:var(--r);padding:9px 11px;margin:8px 14px;border:1px solid #0001}
+.site .rv{border-top:1px solid #0001;padding:6px 0;font-size:12.5px}
+.site .rep{margin:5px 0 4px 18px;padding:6px 9px;border-left:3px solid var(--ac2);background:var(--bg);border-radius:0 var(--r) var(--r) 0;font-size:12.5px}
+.site .fl{position:absolute;right:10px;bottom:10px;background:var(--ac2);color:var(--on);border-radius:20px;padding:8px 14px;font-weight:800;box-shadow:0 3px 8px #0005;font-size:12px;z-index:3}
+.site .chat{position:absolute;right:12px;bottom:12px;background:var(--ac2);color:var(--on);border-radius:20px;padding:8px 14px;font-weight:700;font-size:12px;box-shadow:0 3px 8px #0005;z-index:3}
+.site .vid{background:#000;color:#fff;display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r);font-size:18px}
+.phone{width:290px;margin:0 auto;border:9px solid #1b1b1b;border-radius:30px;background:#fff;overflow:hidden;color:#222;font-family:system-ui,Arial,sans-serif}
+.phone .nt{padding:7px 10px;color:#fff;font-weight:700;font-size:13px;display:flex;justify-content:space-between}
+.phone .pimg{aspect-ratio:1;display:grid;place-items:center;font-size:90px;background:linear-gradient(135deg,#f0f0f0,#d8d8d8);overflow:hidden}
+.phone .pimg img{width:100%;height:100%;object-fit:cover}
+.phone .txt{padding:8px 10px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.phone .txt .hs{color:#0a66c2}
+.phone .buy{margin:0 10px 10px;background:#0a66c2;color:#fff;border-radius:6px;text-align:center;padding:8px;font-weight:700}
+.vstage{padding:14px;background:#e9ecf3}
+.badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.badges span{background:#fff;border-radius:12px;padding:2px 9px;color:var(--navy);font-weight:600}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.shopcard{text-align:center;padding:14px 8px}
+.shopcard .em{font-size:40px}
+input[type=text]{font:inherit;padding:8px 10px;border:2px solid #d4d9e5;border-radius:8px;width:100%;max-width:320px}
+.brief{background:var(--pale);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin:12px 0}
+.client{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.1);border-top:6px solid #999}
+.client.buy{border-top-color:var(--ok)}.client.hes{border-top-color:var(--warn)}.client.quit{border-top-color:var(--ko)}
+.client h3{margin:0}
+.verdict{font-weight:800;font-size:17px;margin:6px 0}
+.client.buy .verdict{color:var(--ok)}.client.hes .verdict{color:var(--warn)}.client.quit .verdict{color:var(--ko)}
+.bar2{height:10px;background:#e5e8ef;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bar2 i{display:block;height:100%;background:var(--navy)}
+.crit{font-size:13.5px;padding:5px 0;border-top:1px solid #eef0f5;display:flex;gap:8px;flex-wrap:wrap}
+.crit .m{flex:0 0 22px;font-weight:800}
+.crit.y .m{color:var(--ok)}.crit.n .m{color:var(--ko)}.crit.h .m{color:var(--warn)}
+.crit .pt{margin-left:auto;color:var(--grey);white-space:nowrap}
+.crit .det{flex:1 0 100%;font-size:12px;color:var(--grey);padding-left:30px}
+.crit .det i{font-style:normal;background:#f1f3f8;border-radius:8px;padding:0 7px;margin-right:4px;white-space:nowrap}
+.big{font-size:34px;font-weight:800;color:var(--navy)}
+.concepts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.concepts span{background:var(--pale);color:var(--navy);padding:3px 10px;border-radius:12px;font-size:13px}
+.teacher{position:fixed;right:10px;bottom:10px;background:#fff;border:2px solid var(--navy);border-radius:10px;padding:10px;z-index:50;display:none;font-size:13px}
+.teacher.on{display:block}
+.teacher button{display:block;margin:4px 0;width:100%}
+.hist td,.hist th{padding:4px 10px;border:1px solid #d4d9e5;font-size:14px}
+.hist{border-collapse:collapse}
+.site .ghost{opacity:.5}
+.site.live [data-go],.site.live [data-act]{cursor:pointer}
+.site.live .menubar a:hover{color:var(--ac2)}
+.site .mega{display:none}.site .menubar:hover .mega{display:grid}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#1f3864;color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;z-index:200;box-shadow:0 4px 14px #0005}
+.vbig{max-height:calc(100vh - 200px)}
+.gtools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin-bottom:12px}
+.gtools label{font-size:13px;color:var(--grey);display:block}
+.gtools select,.gtools input[type=file]{font:inherit}
+.ggrid{display:grid;gap:14px}
+.gcard{background:#fff;border-radius:10px;box-shadow:0 1px 4px #0003;overflow:hidden;cursor:pointer}
+.gcard:hover{box-shadow:0 0 0 3px var(--navy)}
+.gcard .gh{padding:6px 10px;font-size:13px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.gcard .gprev{overflow:hidden;position:relative;border-top:1px solid #0002}
+.gcard .gin{transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none}
+.dt{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:2px}
+.dt.buy{background:var(--ok)}.dt.hes{background:var(--warn)}.dt.quit{background:var(--ko)}
+.ov{position:fixed;inset:0;background:#000a;z-index:100;display:none;padding:18px;overflow:auto}
+.ov.on{display:block}
+.ovin{background:#fff;border-radius:10px;padding:12px 14px;max-width:1250px;margin:0 auto}
+.ovh{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.ovh b{flex:1}
+.site[style*="--glass:1"] :is(.hdrow,.menubar,.foot,.pc,.box,.rea div,.srch,.hero.d div,.hero.e,.mega,.fl,.chat,.strip.grad){-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 6px 20px rgba(61,107,255,.16)}
+.site[style*="--glass:1"] .hero.a,.site[style*="--glass:1"] .hero.b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 8px 24px rgba(61,107,255,.2)}
+.site[style*="--glass:1"] .mega{background:rgba(255,255,255,.92);z-index:6}
+.site[style*="--glass:1"] .cta,.site[style*="--glass:1"] .strip .sb{color:#fff}
+.site[style*="--glass:1"] .btnsite{box-shadow:0 4px 14px rgba(61,107,255,.45)}
+.cap{width:100%;border:1px solid #999;display:block;margin:4px 0 10px}
+@media print{header.top,.steps,.nav,.teacher,.noprint{display:none!important}body{background:#fff}.client{box-shadow:none;border:1px solid #999}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>🛒 Ouvre ta boutique en ligne</h1>
+  <span class="pill" id="pName">—</span>
+  <span class="pill" id="pShop">—</span>
+  <span class="pill" id="pTry">Un seul essai</span>
+  <span class="pill" id="pTime">⏱ 00:00</span>
+</header>
+<div class="steps" id="steps"></div>
+<main id="app"></main>
+<div class="teacher" id="teacher">
+  <b>Mode prof</b> (Ctrl+Maj+P)
+  <button class="btn sec" onclick="autoFill('best')">Remplir : meilleurs choix</button>
+  <button class="btn sec" onclick="autoFill('rand')">Remplir : au hasard</button>
+  <button class="btn sec" onclick="go('test')">Aller au test</button>
+  <button class="btn sec" onclick="try{localStorage.removeItem('boutique_fin')}catch(e){};location.reload()">Réinitialiser (efface le verrou)</button>
+  <button class="btn sec" onclick="window.open(location.pathname+'?galerie')">Ouvrir la galerie</button>
+</div>
+
+<script>
+/* ============ IMAGES (à renseigner : clés boutique_p1…p6, d1…d3, x, u) ============ */
+const IMG={};
+
+/* ============ DONNÉES ============ */
+const SHOPS={
+ sneak:{id:'sneak',nom:'Sneak Corner',em:'👟',ini:'SC',tag:'baskets',url:'sneak-corner.fr',slogan:'Ta paire, ton style.',
+  cible:'16–25 ans, esprit streetwear, énergie urbaine',
+  style:{c:'sombre',cAlt:'vif',f:'droites',fAlt:'arrondies',p:'moderne',pAlt:'ludique'},
+  prod:{n:'Air Runner',p:89,em:'👟'},
+  carac:['Cuir et textile','Semelle amortissante','Du 36 au 46','3 coloris'],
+  keys:[/cuir|textile|matiere/,/semelle|amorti/,/36|46|pointure|taille/,/coloris|couleur/],
+  cross:'Pack chaussettes + spray protecteur',crossP:19,up:'Air Runner Pro, semelle gel',
+  cats:['Nouveautés','Homme','Femme','Enfant','Accessoires','Promos'],
+  sub:['Running','Ville','Montantes'],
+  products:[
+   {n:'Air Runner',e:'👟',p:89,t:'best'},{n:'Street High',e:'👟',p:109,t:'new'},{n:'Classic White',e:'👟',p:79,t:'best'},
+   {n:'Retro 88',e:'👟',p:95,t:'out'},{n:'Édition Gold',e:'✨',p:320,t:'old'},{n:'Lacets x3',e:'🧵',p:6,t:''}],
+  avis:{auteur:'Maxime',note:2,txt:'Taille beaucoup trop petite. J’ai renvoyé la paire et j’ai été remboursé après 3 semaines.'},
+  avis2:{auteur:'Léo',note:5,txt:'Super confortables et livrées en 2 jours. Je recommande !'}},
+ wave:{id:'wave',nom:'Wave Audio',em:'🎧',ini:'WA',tag:'écouteurs',url:'wave-audio.fr',slogan:'Le son, simplement.',
+  cible:'15–45 ans, fiable, simple, pour tout le monde',
+  style:{c:'sobre',cAlt:'glass',f:'arrondies',fAlt:'pilule',p:'moderne',pAlt:'tech'},
+  prod:{n:'Buds Go',p:59,em:'🎧'},
+  carac:['Autonomie 8 h','Bluetooth 5.3','Résistants à l’eau (IPX4)','Étui de charge inclus'],
+  keys:[/autonomie|8 ?h|heure/,/bluetooth/,/eau|ipx|etanche/,/etui|charge/],
+  cross:'Étui silicone + câble de charge',crossP:14,up:'Buds Go Pro, réduction de bruit',
+  cats:['Écouteurs','Casques','Enceintes','Accessoires','Nouveautés','Promos'],
+  sub:['Sans fil','Sport','Gaming'],
+  products:[
+   {n:'Buds Go',e:'🎧',p:59,t:'best'},{n:'Studio Pro',e:'🎧',p:149,t:'new'},{n:'Mini Speaker',e:'🔊',p:45,t:'best'},
+   {n:'Buds 2019',e:'🎧',p:39,t:'out'},{n:'Casque Gaming',e:'🎮',p:79,t:'old'},{n:'Pack câbles',e:'🔌',p:12,t:''}],
+  avis:{auteur:'Sophie',note:2,txt:'La batterie tient 3 h au lieu des 8 h annoncées. Je suis déçue.'},
+  avis2:{auteur:'Camille',note:5,txt:'Très bon son pour le prix et l’étui est vraiment pratique.'}}
+};
+const MORECATS=['Marques','Cadeaux','Soldes','Outlet','Nouveau','Top ventes'];
+const TLAB={best:'⭐ Meilleure vente',new:'🆕 Nouveauté',out:'⛔ Rupture de stock',old:'📦 Fin de série'};
+const BADGE={best:'Top vente',new:'Nouveau',out:'Rupture',old:'Fin de série'};
+const COL={
+ vif:{l:'Vif · violet et orange',bg:'#fff7ec',sf:'#ffffff',tx:'#2b1b3f',ac:'#6a2fd0',ac2:'#ff7a00',on:'#ffffff',mut:'#7a6a90',sw:['#6a2fd0','#ff7a00']},
+ sobre:{l:'Sobre · crème et brique',bg:'#f7f1e8',sf:'#fffdf9',tx:'#33261d',ac:'#8f3a2a',ac2:'#b9573f',on:'#ffffff',mut:'#8a7b6e',sw:['#8f3a2a','#f7f1e8']},
+ sombre:{l:'Sombre · noir et néon',bg:'#0f1118',sf:'#1b1e2b',tx:'#f1f3f8',ac:'#171a26',ac2:'#00c2e0',on:'#06121a',hdt:'#ffffff',mut:'#97a0b5',sw:['#171a26','#00c2e0']},
+ pastel:{l:'Pastel · rose et menthe',bg:'#fdf3f6',sf:'#ffffff',tx:'#4a3040',ac:'#e98aa8',ac2:'#6cc6b0',on:'#ffffff',mut:'#a08796',sw:['#e98aa8','#6cc6b0']},
+ glass:{l:'Tech clair · effet verre (glassy)',bg:'radial-gradient(circle at 12% 8%,#9cc4ff 0,transparent 38%),radial-gradient(circle at 88% 35%,#d9a8ff 0,transparent 38%),radial-gradient(circle at 25% 92%,#8fefff 0,transparent 42%),#eef3ff',sf:'rgba(255,255,255,.55)',tx:'#14233f',ac:'rgba(255,255,255,.38)',ac2:'#3d6bff',on:'#ffffff',hdt:'#14233f',mut:'#52618a',sw:['#3d6bff','#d9a8ff'],glass:1},
+ nature:{l:'Nature · vert et bois',bg:'#f2f5ee',sf:'#ffffff',tx:'#2a3a2a',ac:'#3f6b3f',ac2:'#c98a3a',on:'#ffffff',mut:'#6f8070',sw:['#3f6b3f','#c98a3a']}};
+const FORM={droites:{l:'Angles droits',r:'0px'},arrondies:{l:'Arrondies',r:'10px'},pilule:{l:'Très arrondies (pilule)',r:'22px'}};
+const FONT={
+ ludique:{l:'Ludique',ff:'"Comic Sans MS","Chalkboard SE","Trebuchet MS",cursive',tt:'none',ls:'0'},
+ moderne:{l:'Moderne · majuscules',ff:'"Arial Black",Arial,sans-serif',tt:'uppercase',ls:'1px'},
+ classique:{l:'Classique · à empattements',ff:'Georgia,"Times New Roman",serif',tt:'none',ls:'0'},
+ tech:{l:'Tech · nette et moderne',ff:'"Segoe UI",Inter,system-ui,Arial,sans-serif',tt:'none',ls:'.3px'},
+ fine:{l:'Élégante · fine et aérée',ff:'"Trebuchet MS","Segoe UI",sans-serif',tt:'uppercase',ls:'3px'}};
+const LOGO=[
+ {v:'l1',t:'Le nom en gras'},{v:'l2',t:'Pastille ronde + nom'},{v:'l3',t:'Majuscules espacées'},
+ {v:'l4',t:'Nom + slogan dessous'},{v:'l5',t:'Monogramme (initiales)'}];
+const BANS=[
+ {v:'b1',t:'Bandeau uni',d:'Un message, bien centré.'},{v:'b2',t:'Bandeau dégradé avec bouton',d:'Message + bouton « J’en profite ».'},
+ {v:'b3',t:'Bandeau fin',d:'Discret, petit texte.'},{v:'b4',t:'Texte défilant',d:'Le message passe de droite à gauche.'},
+ {v:'b5',t:'Compte à rebours',d:'Message + « se termine dans 02:14:09 ».'},{v:'b6',t:'Double message',d:'Livraison à gauche, ton texte à droite.'}];
+const SEARCH=[
+ {v:'s1',t:'Grande barre avec suggestions'},{v:'s2',t:'Barre avec filtres (prix, taille…)'},{v:'s3',t:'Loupe seule'},{v:'s4',t:'Pas de recherche'}];
+const MENU=[
+ {v:'m1',t:'Barre de 6 catégories'},{v:'m2',t:'Méga-menu qui s’ouvre avec sous-catégories'},{v:'m3',t:'Menu burger (☰)'},{v:'m4',t:'12 catégories serrées en barre'}];
+const CART=[
+ {v:'c1',t:'Compte + panier avec compteur, en haut à droite'},{v:'c2',t:'Bouton panier flottant en bas à droite'},{v:'c3',t:'Pas de panier visible avant l’achat'}];
+const HERO=[
+ {v:'h1',t:'Grande bannière avec le produit vedette et un bouton'},{v:'h2',t:'Carrousel de 8 bannières'},
+ {v:'h3',t:'Vidéo plein écran, son automatique'},{v:'h4',t:'Tuiles de catégories illustrées'},{v:'h5',t:'Bannière minimaliste : une phrase'}];
+const CARD=[{v:'k1',t:'Photo + nom + prix'},{v:'k2',t:'Photo + bouton « Ajouter »'},{v:'k3',t:'Liste avec petite photo'}];
+const REASTYLE=[{v:'r1',t:'Cartes'},{v:'r2',t:'Icônes en bande'},{v:'r3',t:'Ligne de texte discrète'}];
+const REA=[
+ {v:'liv',t:'🚚 Livraison offerte dès 50 €'},{v:'pay',t:'🔒 Paiement 100 % sécurisé'},{v:'ret',t:'↩️ Retours gratuits sous 30 jours'},
+ {v:'avis',t:'⭐ Avis clients vérifiés 4,6/5'},{v:'faq',t:'❓ Une question ? Consulte la FAQ'},{v:'x1',t:'🏠 Notre histoire depuis 2009'},{v:'x2',t:'✉️ Newsletter −5 %'},{v:'x3',t:'🎨 Création française'}];
+const FOOT=[{v:'faq',t:'FAQ'},{v:'legal',t:'Mentions légales'},{v:'cgv',t:'Conditions générales de vente'},{v:'contact',t:'Contact'},{v:'news',t:'Newsletter'},{v:'hist',t:'Notre histoire'}];
+const NET=[{v:'insta',t:'📸 Instagram',col:'#c13584'},{v:'tiktok',t:'🎵 TikTok',col:'#111'},{v:'fb',t:'👍 Facebook',col:'#1877f2'},{v:'linkedin',t:'💼 LinkedIn',col:'#0a66c2'}];
+const CAN=[
+ {v:'store',t:'🏬 Un magasin physique en plus du site',d:'Retrait et retours possibles sur place.'},
+ {v:'mobile',t:'📱 Une application mobile',d:'Commander facilement depuis un smartphone.'},
+ {v:'social',t:'🔗 Un bouton « Acheter » dans les publications',d:'On achète sans quitter le réseau social.'}];
+const TOOLS=[
+ {v:'faq',t:'❓ Une FAQ (questions fréquentes)'},{v:'chat',t:'💬 Un agent virtuel (chatbot) qui répond tout de suite'},
+ {v:'forum',t:'👥 Un forum où les clients s’entraident'},{v:'avis',t:'⭐ Des avis clients vérifiés'},
+ {v:'form',t:'📧 Un seul formulaire « Contact », réponse sous 15 jours'}];
+const PHO=[{v:'A',t:'Une seule petite photo'},{v:'B',t:'4 photos avec zoom, dont une en situation'},{v:'C',t:'Une vidéo qui se lance toute seule, avec le son'}];
+const PRI=[{v:'A',t:'Prix, stock et date de livraison estimée affichés'},{v:'B',t:'Prix seul ; les frais de livraison apparaissent au paiement'},{v:'C',t:'Prix visible seulement après l’ajout au panier'}];
+const RVW=[{v:'A',t:'Note moyenne et avis vérifiés, y compris les moins bons'},{v:'B',t:'Seulement les avis 5 étoiles : on cache les autres'},{v:'C',t:'Pas d’avis sur la page'}];
+const CTA=[{v:'A',t:'Bouton « Ajouter au panier » en haut, bien contrasté'},{v:'B',t:'Bouton tout en bas de la page, après le long texte'},{v:'C',t:'Trois boutons différents : Acheter, Réserver, Ajouter'}];
+const CRS=[{v:'A',t:'« Souvent achetés ensemble » : un accessoire'},{v:'B',t:'« Passez à la version supérieure » : un modèle plus complet'},{v:'C',t:'Des produits au hasard dans la boutique'}];
+
+/* ============ ÉTAT ============ */
+const S={step:'start',name:'',shop:null,t0:null,tries:1,hist:[],rev:{},mobile:false,
+ c:{col:null,form:null,font:null,logo:null,bans:null,ban:'',srch:null,menu:null,cart:null,hero:null,card:null,feat:[],rea:[],rst:null,foot:[],
+    ph:null,pr:null,rv:null,cr:null,cta:null,desc:'',
+    can:[],net:null,post:'',tools:[],rep1:'',rep2:'',j_amb:'',j_nav:'',vc:'',typ:'',faq:'',bot:'',b_amb:'',b_sty:'',b_soc:''}};
+const QP=new URLSearchParams(location.search);const LOCK=SHOPS[QP.get('b')]||null;
+S.cartN=0;S.visit={page:'home',p:null};
+const STEPS=[['start','0 · Démarrer'],['accueil','1 · Page d’accueil'],['fiche','2 · Fiche produit'],['reseaux','3 · Canaux et réseaux'],['inter','4 · Relation client'],['bilan','5 · Bilan'],['test','6 · Test des clients'],['visite','7 · Visite de ton site']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function shuf(a,key){if(!S.rev[key]){const o=a.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}S.rev[key]=o;}return S.rev[key].map(i=>a[i]);}
+function pimg(k,emoji){const s=S.shop.id+'_'+k;return IMG[s]?`<div class="pimg"><img src="${IMG[s]}" alt=""></div>`:`<div class="pimg">${emoji}</div>`;}
+
+/* ============ CONSTRUCTION D’ÉCRANS ============ */
+function setSteps(){const idx=STEPS.findIndex(s=>s[0]===S.step);
+ $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="${i===idx?'on':i<idx?'done':''}">${s[1]}</div>`).join('');
+ $('#pName').textContent='👤 '+(S.name||'—');$('#pShop').textContent=S.shop?S.shop.em+' '+S.shop.nom:'—';$('#pTry').textContent='Un seul essai';}
+function tick(){if(!S.t0)return;const d=Math.floor((Date.now()-S.t0)/1000);$('#pTime').textContent='⏱ '+String(Math.floor(d/60)).padStart(2,'0')+':'+String(d%60).padStart(2,'0');}
+setInterval(tick,1000);
+
+function radio(key,label,chip,hint,opts,shufKey,cols){
+ const list=shufKey?shuf(opts,shufKey):opts;
+ return `<div class="block"><h3>${label}<span class="chip">${chip}</span></h3>${hint?`<p class="hint">${hint}</p>`:''}
+ <div class="opts ${cols?'cols'+cols:''}" data-key="${key}" data-type="radio">${list.map(o=>`<button type="button" class="opt ${S.c[key]===o.v?'sel':''}" data-v="${o.v}">${o.sw?o.sw:''}${o.t}${o.d?`<small>${o.d}</small>`:''}</button>`).join('')}</div></div>`;}
+function multi(key,max,label,chip,hint,opts,shufKey,cols){
+ const list=shufKey?shuf(opts,shufKey):opts;
+ return `<div class="block"><h3>${label}<span class="chip">${chip}</span> <span class="count" id="cnt-${key}">${S.c[key].length}/${max}</span></h3><p class="hint">${hint}</p>
+ <div class="opts ${cols?'cols'+cols:'cols2'}" data-key="${key}" data-type="multi" data-max="${max}">${list.map(o=>`<button type="button" class="opt ${S.c[key].includes(o.v)?'sel':''}" data-v="${o.v}">${o.t}${o.d?`<small>${o.d}</small>`:''}</button>`).join('')}</div></div>`;}
+function area(key,label,chip,hint,ph,min){return `<div class="block"><h3>${label}<span class="chip">${chip}</span></h3><p class="hint">${hint}</p>
+ <textarea data-area="${key}" placeholder="${ph}">${esc(S.c[key])}</textarea><div class="cc" id="cc-${key}">${S.c[key].length} caractères</div></div>`;}
+
+function renderStart(){
+ if(LOCK)S.shop=LOCK;
+ setSteps();
+ $('#app').innerHTML=`<div class="panel" style="max-width:900px;margin:0 auto">
+ <h2>Tu es webmaster freelance</h2>
+ <p>Un(e) gérant(e) de boutique te confie la création de son site de vente en ligne. C’est <b>toi qui décides de tout</b> : logo, couleurs, menu, bannières, produits, textes, réponses aux clients. Le site se construit en direct sur la partie droite de l’écran.</p>
+ <p>À la fin, <b>3 clients virtuels</b> visitent ton site. Chacun a ses habitudes et ses exigences. Ton but : <b>que les 3 achètent</b>. Sinon, tu corriges et tu relances le test.</p>
+ <div class="brief"><b>Planning conseillé (45 min) :</b> accueil 12 min · fiche produit 10 min · canaux et réseaux 8 min · relation client 9 min · test et corrections 6 min.</div>
+ <div class="block"><h3>Ton prénom</h3><input type="text" id="inName" placeholder="Ton prénom" value="${esc(S.name)}"></div>
+ <div class="block"><h3>${LOCK?'Ta boutique':'Choisis ta boutique'}</h3>${LOCK?`<div class="brief" style="font-size:16px"><b>${LOCK.em} ${LOCK.nom}</b> · vente de ${LOCK.tag} · clientèle : ${LOCK.cible}</div>`:''}<div class="shops" style="${LOCK?'display:none':''}">${Object.values(SHOPS).map(s=>`<button type="button" class="opt shopcard ${S.shop&&S.shop.id===s.id?'sel':''}" data-shop="${s.id}"><div class="em">${s.em}</div><b>${s.nom}</b><small>Vente de ${s.tag}</small><small>Clientèle : ${s.cible}</small></button>`).join('')}</div></div>
+ <div class="nav"><span class="msg" id="msg"></span><button class="btn" id="goBtn">Ouvrir ma boutique →</button></div></div>`;
+ document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{S.shop=SHOPS[b.dataset.shop];renderStart();});
+ $('#inName').oninput=e=>{S.name=e.target.value;$('#pName').textContent='👤 '+(S.name||'—');};
+ $('#goBtn').onclick=()=>{if(!S.name.trim()){$('#msg').textContent='Écris ton prénom.';return;}if(!S.shop){$('#msg').textContent='Choisis une boutique.';return;}S.t0=S.t0||Date.now();go('accueil');};}
+
+function layout(title,lead,controls,nextLabel,prevStep,nextStep,ready){
+ setSteps();
+ $('#app').innerHTML=`<div class="wrap"><div class="panel"><h2>${title}</h2><p class="lead">${lead}</p>${controls}
+ <div class="nav"><span class="msg" id="msg"></span><span>${prevStep?`<button class="btn sec" id="prev">← Retour</button> `:''}<button class="btn" id="next">${nextLabel}</button></span></div></div>
+ <div class="sticky"><div class="tb"><span>Aperçu de ton site</span><span><button id="bdesk" class="${S.mobile?'':'on'}">🖥️ Ordinateur</button> <button id="bmob" class="${S.mobile?'on':''}">📱 Téléphone</button></span></div>
+ <div class="browser"><div class="bar"><span class="dots">●●●</span><span class="url" id="url"></span></div><div class="viewport" id="prev-area"></div></div></div></div>`;
+ bind();
+ if(prevStep)$('#prev').onclick=()=>go(prevStep);
+ $('#next').onclick=()=>{const m=ready();if(m){$('#msg').textContent=m;return;}go(nextStep);};
+ $('#bdesk').onclick=()=>{S.mobile=false;$('#bdesk').classList.add('on');$('#bmob').classList.remove('on');refresh();};
+ $('#bmob').onclick=()=>{S.mobile=true;$('#bmob').classList.add('on');$('#bdesk').classList.remove('on');refresh();};
+ refresh();}
+
+function bind(){
+ document.querySelectorAll('.opts').forEach(g=>{
+  const key=g.dataset.key,type=g.dataset.type,max=+g.dataset.max;
+  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   const v=b.dataset.v;
+   if(type==='radio'){S.c[key]=v;g.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));}
+   else{const a=S.c[key];const i=a.indexOf(v);
+    if(i>=0)a.splice(i,1);else{if(a.length>=max){$('#msg').textContent='Maximum '+max+' choix : retire-en un d’abord.';return;}a.push(v);}
+    g.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',a.includes(x.dataset.v)));
+    const c=$('#cnt-'+key);if(c)c.textContent=a.length+'/'+max;}
+   if($('#msg'))$('#msg').textContent='';refresh(key);});});
+ document.querySelectorAll('[data-area]').forEach(t=>t.oninput=()=>{S.c[t.dataset.area]=t.value;$('#cc-'+t.dataset.area).textContent=t.value.length+' caractères';refresh(t.dataset.area);});}
+
+/* ---------- aperçu ---------- */
+function themeStyle(){const c=S.c,st=[];
+ if(c.col){const k=COL[c.col];st.push(`--bg:${k.bg}`,`--sf:${k.sf}`,`--tx:${k.tx}`,`--ac:${k.ac}`,`--ac2:${k.ac2}`,`--on:${k.on}`,`--hdt:${k.hdt||k.on}`,`--mut:${k.mut}`);if(k.glass)st.push('--glass:1');}
+ if(c.form)st.push(`--r:${FORM[c.form].r}`);
+ if(c.font){const f=FONT[c.font];st.push(`--ff:${f.ff}`,`--tt:${f.tt}`,`--ls:${f.ls}`);}
+ return st.join(';');}
+const ph0=t=>`<div class="ph0" style="margin:6px 14px">${t}</div>`;
+function logoHtml(){const sh=S.shop,l=S.c.logo;
+ if(!l)return `<div class="ph0">Logo ?</div>`;
+ const n=esc(sh.nom);
+ return '<div data-go="home" style="display:contents">'+({l1:`<div class="logo">${n}</div>`,l2:`<div class="logo"><span class="dot">${sh.em}</span>${n}</div>`,l3:`<div class="logo spaced">${n}</div>`,
+  l4:`<div class="logo"><div>${n}<small>${esc(sh.slogan)}</small></div></div>`,l5:`<div class="logo"><span class="mono">${sh.ini}</span></div>`}[l])+'</div>';}
+function stripHtml(){const c=S.c,t=esc(c.ban||'Ton message ici…');
+ if(!c.bans)return ph0('Bandeau promotionnel ?');
+ return {b1:`<div class="strip">${t}</div>`,b2:`<div class="strip grad">${t}<span class="sb">J’en profite</span></div>`,b3:`<div class="strip thin">${t}</div>`,
+  b4:`<div class="strip run"><span class="mq">${t} · ${t} · ${t}</span></div>`,b5:`<div class="strip">${t}<span class="cd">⏳ 02:14:09</span></div>`,
+  b6:`<div class="strip double"><span>🚚 Livraison offerte dès 50 €</span><span>${t}</span></div>`}[c.bans];}
+function searchHtml(){const c=c0();
+ if(!c.srch)return `<div class="ph0">Recherche ?</div>`;
+ return {s1:`<div class="srch">🔍 Rechercher un produit, une catégorie…<div class="sug">Suggestions : ${S.shop.products.slice(0,3).map(p=>p.n).join(' · ')}</div></div>`,
+  s2:`<div class="srch">🔍 Rechercher… <span class="flt">Prix ▾</span> <span class="flt">Taille ▾</span></div>`,s3:`<div class="srch icon">🔍</div>`,s4:`<div></div>`}[c.srch];}
+const c0=()=>S.c;
+function menuHtml(){const sh=S.shop,c=S.c;
+ if(!c.menu)return ph0('Menu des catégories ?');
+ const cats=sh.cats;
+ if(c.menu==='m1')return `<div class="menubar hm">${cats.map((x,i)=>`<a data-go="cat" class="${i===0?'on':''}">${x}</a>`).join('')}</div><div data-go="cat" class="burger">☰ Menu</div>`;
+ if(c.menu==='m2')return `<div class="menubar hm">${cats.map((x,i)=>`<a data-go="cat" class="${i===1?'on':''}">${x} ▾</a>`).join('')}<div class="mega">${sh.sub.map(s=>`<div><b>${s}</b><span>Nouveautés</span><span>Meilleures ventes</span><span>Voir tout</span></div>`).join('')}</div></div><div data-go="cat" class="burger">☰ Menu</div>`;
+ if(c.menu==='m3')return `<div data-go="cat" class="burger desk" style="text-align:left">☰ Menu</div>`;
+ return `<div class="menubar tight hm">${cats.concat(MORECATS).map(x=>`<a data-go="cat">${x}</a>`).join('')}</div><div data-go="cat" class="burger">☰ Menu</div>`;}
+function acts(){const c=S.c;
+ if(!c.cart)return `<div class="ph0">Compte / panier ?</div>`;
+ return c.cart==='c1'?`<div class="acts"><span data-act="account">👤 Compte</span> <span data-go="panier">🛒 Panier <b>${S.cartN||0}</b></span></div>`:`<div class="acts">${c.cart==='c3'?'':'<span data-act="account">👤 Compte</span>'}</div>`;}
+function heroHtml(){const sh=S.shop,c=S.c;
+ if(!c.hero)return ph0('Bannière principale ?');
+ return {h1:`<div class="hero a"><div><h2>${esc(sh.slogan)}</h2><p>Découvre ${esc(sh.prod.n)}, notre produit vedette.</p><span class="cta" data-go="fiche">Découvrir →</span></div><div class="big">${sh.prod.em}</div></div>`,
+  h2:`<div class="hero b"><h2>Collection du moment</h2><p>◀ 1 / 8 ▶</p><div class="dots">● ○ ○ ○ ○ ○ ○ ○</div></div>`,
+  h3:`<div class="hero c">▶️ 🔊 Vidéo de la marque (lecture automatique avec le son)</div>`,
+  h4:`<div class="hero d">${sh.cats.slice(0,4).map((x,i)=>`<div><span>${['🆕','👤','👥','🧒'][i]&&sh.products[i].e}</span>${x}</div>`).join('')}</div>`,
+  h5:`<div class="hero e"><h2>${esc(sh.slogan)}</h2></div>`}[c.hero];}
+function cardHtml(p,i){const c=S.c,k=c.card||'k1';
+ const bd=p.t?`<span class="bd">${BADGE[p.t]}</span>`:'';
+ const im=`<div style="position:relative">${pimg('p'+(S.shop.products.indexOf(p)+1),p.e)}${bd}</div>`;
+ if(k==='k3')return `<div class="pc list" data-go="fiche" data-p="${p.n}"><div style="position:relative">${pimg('p'+(S.shop.products.indexOf(p)+1),p.e)}</div><div class="tx"><b>${p.n}</b><i>${p.p} €</i></div></div>`;
+ return `<div class="pc ${k==='k2'?'btn':''}" data-go="fiche" data-p="${p.n}">${im}<div class="tx"><b>${p.n}</b><i>${p.p} €</i>${k==='k2'?'<span class="bb">Ajouter</span>':''}</div></div>`;}
+function reaHtml(){const c=S.c;if(!c.rea.length&&!c.rst)return ph0('Éléments de réassurance ?');
+ const items=c.rea.map(v=>REA.find(x=>x.v===v).t);
+ const cls={r1:'cards',r2:'',r3:'line'}[c.rst||'r2'];
+ return items.length?`<div class="rea ${cls}">${items.map(t=>`<div>${t}</div>`).join('')}</div>`:ph0('Éléments de réassurance ?');}
+function footHtml(){const c=S.c;if(!c.foot.length)return ph0('Pied de page ?');
+ return `<div class="foot"><b>${S.shop.nom}</b>${c.foot.map(v=>`<span data-go="aide">${FOOT.find(x=>x.v===v).t}</span>`).join('')}${c.cart==='c3'?'':''}</div>`;}
+
+const flt=()=>S.c.cart==='c2'?`<div class="fl" data-go="panier">🛒 Panier (${S.cartN||0})</div>`:'';
+function homeHtml(){const sh=S.shop,c=S.c;
+ const feat=c.feat.map(n=>sh.products.find(p=>p.n===n)).filter(Boolean);
+ const featHtml=feat.length?`<div class="pgrid">${feat.map(cardHtml).join('')}</div>`:`<div class="pgrid ghost">${sh.products.slice(0,3).map(cardHtml).join('')}</div><div class="empty">Aperçu : choisis tes 3 produits mis en avant.</div>`;
+ return `<div data-zone="bans ban">${stripHtml()}</div><div class="hdrow" data-zone="logo srch cart">${logoHtml()}${searchHtml()}${acts()}</div><div data-zone="menu">${menuHtml()}</div><div data-zone="hero">${heroHtml()}</div>
+ <div data-zone="feat card"><h4>Nos produits vedettes</h4>${featHtml}</div>
+ <div data-zone="rea rst">${reaHtml()}</div><div data-zone="foot">${footHtml()}</div>${flt()}`;}
+function catHtml(){const sh=S.shop;
+ return `<div class="hdrow">${logoHtml()}${searchHtml()}${acts()}</div>${menuHtml()}<h4>${sh.cats[0]}</h4><div class="pgrid">${sh.products.map(cardHtml).join('')}</div>${footHtml()}${flt()}`;}
+function panierHtml(){const sh=S.shop,n=S.cartN||0,p=sh.prod;
+ return `<div class="hdrow">${logoHtml()}<div></div>${acts()}</div><h4>Mon panier</h4>
+ ${n?`<div class="box"><b>${p.em} ${p.n}</b> × ${n} · <b>${n*p.p} €</b><br><span class="hint">${S.c.rea.includes('liv')?'Livraison offerte dès 50 €':'Frais de livraison calculés au paiement'}</span><br><br><button class="btnsite" data-act="order">Commander</button></div>`:'<div class="empty">Ton panier est vide. Ajoute un produit depuis sa fiche.</div>'}${footHtml()}`;}
+function ficheHtml(){const sh=S.shop,c=S.c,p=sh.prod;
+ const gal=c.ph==='C'?'<div class="vid">▶️ 🔊 lecture auto</div>':c.ph==='A'?pimg('p1',p.em):c.ph==='B'?pimg('p1',p.em)+'<div class="th">'+['d1','d2','d3'].map((k,i)=>pimg(k,['🔍','🙂','🔄'][i])).join('')+'</div>':ph0('Photos ?');
+ const pr={A:`<div class="price">${p.p} €</div><div>✅ En stock · 🚚 Livré entre jeudi et samedi</div>`,B:`<div class="price">${p.p} €</div>`,C:'<div class="price">Prix : « ajoutez au panier pour le voir »</div>'}[c.pr]||ph0('Prix, stock, livraison ?');
+ const btn=c.cta==='A'?'<button class="btnsite" data-act="add">🛒 Ajouter au panier</button>':c.cta==='C'?'<button class="btnsite" data-act="add">Acheter</button> <button class="btnsite" data-act="add">Réserver</button> <button class="btnsite" data-act="add">Ajouter</button>':c.cta?'':ph0('Bouton d’achat ?');
+ const btnB=c.cta==='B'?'<div class="box"><button class="btnsite" data-act="add">🛒 Ajouter au panier</button></div>':'';
+ const cr=c.cr==='A'?`<div class="box">🧩 <b>Souvent achetés ensemble</b><br>${esc(sh.cross)} · ${sh.crossP} €</div>`:c.cr==='B'?`<div class="box">⬆️ <b>Passez à la version supérieure</b><br>${esc(sh.up)} · +20 €</div>`:c.cr==='C'?`<div class="box">🎲 <b>Vous aimerez aussi</b><br>${sh.products.slice(3).map(x=>x.e+' '+x.n).join(' · ')}</div>`:ph0('Vente croisée / incitative ?');
+ const a=sh.avis,a2=sh.avis2;
+ const rv=c.rv==='A'?`<div class="box"><div class="stars">★★★★☆ 4,3/5 · 128 avis vérifiés</div><div class="rv"><b>${a2.auteur}</b> ★★★★★ ${esc(a2.txt)}</div><div class="rv"><b>${a.auteur}</b> ★★☆☆☆ ${esc(a.txt)}</div></div>`
+  :c.rv==='B'?`<div class="box"><div class="stars">★★★★★ 5/5</div><div class="rv"><b>${a2.auteur}</b> ★★★★★ ${esc(a2.txt)}</div><div class="hint">(les autres avis sont cachés)</div></div>`:c.rv==='C'?'':ph0('Avis ?');
+ return `<div class="hdrow">${logoHtml()}<div class="srch">🔍 Rechercher…</div>${acts()}</div><div class="crumb"><span data-go="home">Accueil</span> › <span data-go="cat">${sh.cats[1]}</span> › ${p.n}</div>
+ <div class="pf"><div class="gal" data-zone="ph">${gal}</div><div><h4 style="margin:0 0 4px">${p.n}</h4><div class="stars">${c.rv==='C'?'':'★★★★☆'}</div><div data-zone="pr">${pr}</div>
+ <p data-zone="desc">${c.desc.trim()?esc(c.desc):'<span class="empty" style="padding:0">Ta description s’affichera ici…</span>'}</p><div data-zone="cta">${btn}</div></div></div><div data-zone="cta">${btnB}</div><div data-zone="cr">${cr}</div><div data-zone="rv">${rv}</div>${footHtml()}${flt()}`;}
+
+function reseauxHtml(){const sh=S.shop,c=S.c,net=NET.find(x=>x.v===c.net);
+ const txt=esc(c.post||'').replace(/(#\w+)/g,'<span class="hs">$1</span>');
+ return `<div class="vstage"><div class="phone"><div class="nt" style="background:${net?net.col:'#888'}"><span>${net?net.t:'Réseau ?'}</span><span>${esc(sh.nom)}</span></div>
+ ${pimg('d2',sh.prod.em).replace('pimg','pimg')}
+ <div class="txt">${txt||'<span style="color:#999">Ta publication s’affichera ici…</span>'}</div>${c.can.includes('social')?'<div class="buy">🛍️ Acheter</div>':''}</div>
+ <div class="badges"><span>🖥️ Site web</span>${c.can.map(v=>'<span>'+({store:'🏬 Magasin',mobile:'📱 Appli mobile',social:'🔗 Achat sur le réseau'}[v])+'</span>').join('')}</div></div>`;}
+function interHtml(){const sh=S.shop,c=S.c,a=sh.avis,a2=sh.avis2;
+ const rep=(t)=>t.trim()?`<div class="rep"><b>${sh.nom}</b><br>${esc(t)}</div>`:'<div class="empty">Ta réponse s’affichera ici…</div>';
+ return `<div class="hdrow">${logoHtml()}<div></div>${acts()}</div>
+ <h4>Aide et avis clients</h4>
+ ${c.tools.includes('faq')?'<div class="box">❓ <b>FAQ</b> · Comment retourner un article ? · Délais de livraison ? · Moyens de paiement ?</div>':''}
+ ${c.tools.includes('forum')?'<div class="box">👥 <b>Forum</b> · 24 discussions de la communauté</div>':''}
+ ${c.tools.includes('form')?'<div class="box">📧 <b>Contact</b> · Formulaire (réponse sous 15 jours)</div>':''}
+ ${c.tools.includes('avis')?'<div class="box"><span class="stars">★★★★☆</span> 4,3/5 · Avis vérifiés</div>':''}
+ <div class="box"><div class="rv"><b>${a.auteur}</b> ★★☆☆☆<br>${esc(a.txt)}</div>${rep(c.rep1)}</div>
+ <div class="box"><div class="rv"><b>${a2.auteur}</b> ★★★★★<br>${esc(a2.txt)}</div>${rep(c.rep2)}</div>
+ ${c.tools.includes('chat')?'<div class="chat" data-act="chat">💬 Besoin d’aide ?</div>':''}${footHtml()}`;}
+
+function refresh(key){
+ if(!$('#prev-area'))return;
+ const sh=S.shop;$('#url').textContent='https://www.'+sh.url+({accueil:'',fiche:'/produit/'+sh.prod.n.toLowerCase().replace(/ /g,'-'),reseaux:'  ·  publication sur le réseau social',inter:'/aide-et-avis'}[S.step]||'');
+ const body={accueil:homeHtml,fiche:ficheHtml,reseaux:reseauxHtml,inter:interHtml,bilan:homeHtml}[S.step]();
+ const st=$('#prev-area');const sc=st.scrollTop;
+ st.innerHTML=`<div class="site ${S.mobile&&S.step!=='reseaux'?'m':''}" style="${themeStyle()}">${body}</div>`;
+ st.scrollTop=sc;
+ if(key){const el=st.querySelector('[data-zone~="'+key+'"]');
+  if(el){const r=el.getBoundingClientRect(),v=st.getBoundingClientRect();if(r.top<v.top||r.bottom>v.bottom)st.scrollTop+=r.top-v.top-50;}}}
+
+/* ---------- étapes ---------- */
+function renderAccueil(){const sh=S.shop;
+ const ctrl=`<div class="brief"><b>Clientèle de ${sh.nom} :</b> ${sh.cible}.</div>
+ ${radio('col','Couleurs','Facteurs d’ambiance','Choisis celles qui vont avec la clientèle.',Object.entries(COL).map(([v,k])=>({v,t:k.l,sw:k.sw.map(x=>`<span class="sw" style="background:${x}"></span>`).join('')})),null,2)}
+ ${radio('form','Formes des boutons et des cartes','Facteurs d’ambiance','',Object.entries(FORM).map(([v,k])=>({v,t:k.l})),null,3)}
+ ${radio('font','Police de caractères','Facteurs d’ambiance','',Object.entries(FONT).map(([v,k])=>({v,t:k.l})),null,2)}
+ ${radio('logo','Logo','Identité','Choisis le style de ton logo.',LOGO,null,2)}
+ ${radio('bans','Bandeau promotionnel (tout en haut du site)','Page d’accueil','Il s’affiche au-dessus du logo.',BANS,null,2)}
+ ${area('ban','Écris le message du bandeau','Rédaction','Court (moins de 60 caractères) : une offre concrète qui donne envie.','Ex. : …',8)}
+ ${radio('srch','Recherche','Navigabilité','',SEARCH,null,2)}
+ ${radio('menu','Menu des catégories','Navigabilité','Pour naviguer facilement, surtout sur téléphone (bouton « Téléphone » de l’aperçu).',MENU,null,2)}
+ ${radio('cart','Compte et panier','Ergonomie','',CART,null,1)}
+ ${radio('hero','Grande bannière d’accueil (sous le menu)','Page d’accueil','',HERO,null,1)}
+ ${multi('feat',3,'Produits mis en avant','Page d’accueil','Choisis 3 produits à montrer en premier.',sh.products.map(p=>({v:p.n,t:`${p.e} ${p.n} · ${p.p} €${p.t?`<small>${TLAB[p.t]}</small>`:''}`})),'feat')}
+ ${radio('card','Présentation des produits','Page d’accueil','',CARD,null,3)}
+ ${multi('rea',3,'Éléments de réassurance','Réassurance','Le client ne voit pas le produit en vrai. Tu as la place pour 3 éléments.',REA,'rea')}
+ ${radio('rst','Présentation de la réassurance','Page d’accueil','',REASTYLE,null,3)}
+ ${multi('foot',4,'Pied de page','Mentions obligatoires','4 liens maximum. Certaines mentions sont obligatoires pour un site marchand.',FOOT,'foot')}
+ ${area('j_amb','Justifie l’ambiance de ton site','Rédaction','En 2 ou 3 phrases : pourquoi ces couleurs, ces formes, cette police et ce logo conviennent-ils à la clientèle de '+sh.nom+' ? Utilise les mots « facteurs d’ambiance ».','Ex. : J’ai choisi … parce que …',60)}
+ ${area('j_nav','Explique pourquoi ton site est facile à utiliser','Rédaction','En 2 ou 3 phrases : en quoi ton menu, ta recherche et ton panier rendent-ils la navigation simple, surtout sur téléphone ? Utilise les mots « navigabilité » et « ergonomie ».','Ex. : Le client trouve … grâce à …',60)}`;
+ layout('Page 1 · L’accueil de '+sh.nom,'Construis la vitrine de ton site. Tout se place au bon endroit, à droite.',ctrl,'Page suivante →',null,'fiche',()=>{
+  const c=S.c;for(const k of ['col','form','font','logo','bans','srch','menu','cart','hero','card','rst'])if(!c[k])return'Il reste des choix à faire (regarde les cadres en pointillés à droite).';
+  if(c.ban.trim().length<8)return'Écris le message du bandeau.';if(c.feat.length!==3)return'Choisis exactement 3 produits à mettre en avant.';
+  if(c.rea.length!==3)return'Choisis exactement 3 éléments de réassurance.';if(c.foot.length!==4)return'Choisis exactement 4 liens pour le pied de page.';if(c.j_amb.trim().length<60||c.j_nav.trim().length<60)return'Écris tes deux justifications (2 phrases chacune).';return'';});}
+function renderFiche(){const sh=S.shop;
+ const ctrl=`<div class="brief"><b>Produit vedette :</b> ${sh.prod.em} ${sh.prod.n}, ${sh.prod.p} €.<br><b>Fiche technique du fabricant :</b> ${sh.carac.join(' · ')}.</div>
+ ${radio('ph','Photos','Fiche produit','',PHO,'ph')}${radio('pr','Prix, stock et livraison','Fiche produit','',PRI,'pr')}
+ ${area('desc','Écris la description du produit','Rédaction','Avec tes mots, donne envie d’acheter ET informe avec la fiche technique (2 à 3 phrases).','Ex. : …',40)}
+ ${radio('rv','Avis clients','Réassurance','',RVW,'rv')}${radio('cr','Sous le produit','Vente croisée ou incitative','',CRS,'cr')}${radio('cta','Bouton d’achat','Ergonomie','',CTA,'cta')}
+ ${area('vc','Écris le message de vente complémentaire','Rédaction','Sous la fiche, quel autre produit proposes-tu au client ? Écris le message exact qui s’affichera, puis précise s’il s’agit d’une vente croisée ou d’une vente incitative et pourquoi (2 phrases).','Ex. : Pour aller avec … , découvre …',60)}`;
+ layout('Page 2 · La fiche produit : '+sh.prod.n,'La page qui doit décider le client à acheter.',ctrl,'Page suivante →','accueil','reseaux',()=>{
+  const c=S.c;for(const k of ['ph','pr','rv','cr','cta'])if(!c[k])return'Il reste des blocs sans choix.';if(c.desc.trim().length<40)return'Écris une description d’au moins 2 phrases.';if(c.vc.trim().length<60)return'Écris ton message de vente complémentaire (2 phrases).';return'';});}
+function renderReseaux(){
+ const ctrl=`${multi('can',2,'Où vendre en plus du site ?','Types de commerce','Ton budget te permet 2 canaux supplémentaires sur 3.',CAN,'can',1)}
+ ${radio('net','Sur quel réseau social publier ?','Réseaux sociaux','Choisis celui où se trouve ta clientèle.',NET,'net',2)}
+ ${area('post','Écris ta publication','Rédaction','Une publication courte qui donne envie, avec le produit, le prix et un appel à l’achat. Tu peux ajouter des #hashtags et des emojis.','Ex. : …',20)}
+ ${area('typ','Quel type de commerce est ta boutique ?','Types de commerce','Avec tes 2 canaux, donne le nom des types de commerce de ta boutique (pure player, click and mortar, m-commerce, social commerce…) et explique en 2 phrases ce que ça change pour le client.','Ex. : Ma boutique est … , donc le client peut …',70)}`;
+ layout('Page 3 · Canaux de vente et réseaux sociaux','Choisis où ton client peut acheter, puis prépare une publication.',ctrl,'Page suivante →','fiche','inter',()=>{
+  const c=S.c;if(c.can.length!==2)return'Choisis exactement 2 canaux.';if(!c.net)return'Choisis un réseau social.';if(c.post.trim().length<20)return'Écris ta publication.';if(c.typ.trim().length<70)return'Explique le type de commerce de ta boutique (2 phrases).';return'';});}
+function renderInter(){const sh=S.shop,a=sh.avis,a2=sh.avis2;
+ const ctrl=`${multi('tools',2,'Outils d’interaction','Facteurs sociaux','Tu as la place pour 2 outils sur le site.',TOOLS,'tools',1)}
+ ${area('rep1',`Réponds à ${a.auteur} (avis ${a.note} étoiles)`,'Relation client',`« ${esc(a.txt)} »`,'Ta réponse…',25)}
+ ${area('rep2',`Réponds à ${a2.auteur} (avis ${a2.note} étoiles)`,'Relation client',`« ${esc(a2.txt)} »`,'Ta réponse…',25)}
+ ${area('faq','Rédige une question de la FAQ avec sa réponse','Facteurs sociaux','Choisis une question que se pose vraiment un client de '+sh.nom+' (livraison, retour, paiement, taille ou compatibilité…), écris-la, puis réponds clairement.','Question : …\nRéponse : …',80)}
+ ${area('bot','Écris le premier message de l’agent virtuel','Facteurs sociaux','Le chatbot accueille le client. Écris son message de bienvenue : il se présente, propose 2 ou 3 sujets d’aide et reste poli.','Ex. : Bonjour, je suis …',60)}`;
+ layout('Page 4 · Relation client','Le site doit aussi dialoguer avec ses clients, surtout quand ils sont mécontents.',ctrl,'Dernière page : le bilan →','reseaux','bilan',()=>{
+  const c=S.c;if(c.tools.length!==2)return'Choisis exactement 2 outils.';if(c.rep1.trim().length<25||c.rep2.trim().length<25)return'Écris tes deux réponses (au moins une phrase chacune).';if(c.faq.trim().length<80)return'Écris la question et la réponse de ta FAQ.';if(c.bot.trim().length<60)return'Écris le message de l’agent virtuel.';return'';});}
+
+function renderBilan(){const sh=S.shop;
+ const ctrl=`<div class="brief"><b>Dernière étape avant le test.</b> Relis ton site à droite, puis fais le bilan avec le vocabulaire du cours. <b>Tu n’as qu’un seul essai</b> : après avoir validé, tu ne pourras plus modifier ton site.</div>
+ ${area('b_amb','Facteurs d’ambiance','Bilan','Cite 2 éléments de ton site qui relèvent des facteurs d’ambiance (couleur, musique, police, illustrations, images) et explique l’effet recherché sur le client.','Ex. : …',80)}
+ ${area('b_sty','Facteurs de stylique','Bilan','Cite 2 éléments de ton site qui relèvent de la stylique (navigabilité, ergonomie, lisibilité, accessibilité) et explique ce qu’ils apportent au client.','Ex. : …',80)}
+ ${area('b_soc','Facteurs sociaux','Bilan','Cite 1 ou 2 éléments de ton site qui relèvent des facteurs sociaux (forum, FAQ, agent virtuel, avis) et explique comment ils rassurent ou aident le client.','Ex. : …',80)}`;
+ layout('Page 5 · Le bilan de ton site','Tu es webmaster : explique tes choix avec les mots du cours.',ctrl,'🚀 Valider mon site et lancer le test (un seul essai)','inter','test',()=>{
+  const c=S.c;if(c.b_amb.trim().length<80||c.b_sty.trim().length<80||c.b_soc.trim().length<80)return'Réponds aux trois questions du bilan (2 phrases chacune).';
+  if(!S.demo&&!confirm('Tu as un seul essai. Après avoir validé, tu ne pourras plus modifier ton site. Valider ?'))return'Tu peux encore relire ton site avant de valider.';return'';});}
+
+/* ============ ÉVALUATION ============ */
+function chk(list){const n=list.filter(x=>x[1]).length;return{f:n/list.length,checks:list.map(x=>({l:x[0],ok:x[1]}))};}
+function evBan(t){const n=norm(t);return chk([['message court',t.trim().length>=8&&t.trim().length<=70],['offre concrète (chiffre, code, livraison…)',/\d|offert|gratuit|livraison|code|promo|solde/.test(n)],['pas de cris en majuscules',(t.replace(/[^A-ZÉÈ]/g,'').length/Math.max(1,t.replace(/[^A-Za-zÉÈéè]/g,'').length))<.6]]);}
+function evDesc(t,sh){const n=norm(t);const m=sh.keys.filter(r=>r.test(n)).length;
+ return chk([['longueur adaptée (40 à 400 caractères)',t.trim().length>=40&&t.trim().length<=400],['au moins 2 infos de la fiche technique',m>=2],['au moins 3 infos de la fiche technique',m>=3],['un bénéfice pour le client',/pour|ideal|parfait|confort|plaisir|profit|envie|adore|pratique|facile|tranquille|leger|qualite/.test(n)]]);}
+function evPost(t){const n=norm(t);return chk([['le prix',/\d+\s?(€|euro)/.test(n)],['un appel à l’achat',/achet|command|decouvr|profit|clique|fonce|dispo|lien|ajoute|vite|offre/.test(n)],['un hashtag',/#\w+/.test(t)],['court (20 à 220 caractères)',t.trim().length>=20&&t.trim().length<=220]]);}
+function evNeg(t,a){const n=norm(t);return chk([['des excuses',/desole|excus|pardon|navre|regrett/.test(n)],['une solution concrète',/rembours|echange|remplac|renvoi|renvoy|geste|solution|prive|contact|ecri|appel|mail|dm\b/.test(n)],['aucun reproche au client',!/votre faute|vous avez mal|c.est vous|pas notre|mauvaise utilisation|vous auriez|lisez|n.avez pas lu/.test(n)],['une formule polie ou le prénom',n.includes(norm(a.auteur))||/bonjour|bonsoir|salut/.test(n)],['longueur raisonnable',t.trim().length>=25&&t.trim().length<=350]]);}
+function evPos(t,a,sh){const n=norm(t);return chk([['un remerciement',/merci/.test(n)],['personnalisée (prénom ou produit)',n.includes(norm(a.auteur))||n.includes(norm(sh.prod.n))||n.includes(norm(sh.nom))],['une invitation à revenir',/bientot|revoir|retrouv|prochain|plaisir|content|ravi|heureux|hate/.test(n)],['longueur raisonnable',t.trim().length>=20&&t.trim().length<=250]]);}
+const dets=r=>r.checks.map(x=>`<i>${x.ok?'✔':'✘'} ${x.l}</i>`).join('');
+const cut=(t,n=70)=>esc(t.trim().length>n?t.trim().slice(0,n)+'…':t.trim());
+
+function evalSite(){const c=S.c,sh=S.shop,st=sh.style;
+ const sc=(v,g,alt)=>v===g?1:v===alt?.5:0;
+ const amb=sc(c.col,st.c,st.cAlt)+sc(c.form,st.f,st.fAlt)+sc(c.font,st.p,st.pAlt);
+ const feat=(()=>{const ps=c.feat.map(n=>sh.products.find(p=>p.n===n));return ps.filter(p=>p.t==='best'||p.t==='new').length>=2&&!ps.some(p=>p.t==='out'||p.t==='old');})();
+ const sav=c.tools.includes('faq')||c.tools.includes('chat');
+ const eB=evBan(c.ban),eD=evDesc(c.desc,sh),eP=evPost(c.post),eN=evNeg(c.rep1,sh.avis),eV=evPos(c.rep2,sh.avis2,sh);
+ const cl=[];
+ cl.push({nom:'Inès',age:17,profil:'Pressée, commande depuis son téléphone dans le bus.',k:[
+  {t:'Je cherche un produit précis',y:'Je tape et je trouve.',n:'Je n’ai pas de vraie recherche, je perds du temps.',f:{s1:1,s2:1,s3:.5,s4:0}[c.srch],p:15,cat:'navigabilité'},
+  {t:'Je navigue dans les catégories',y:'Le menu est clair, même sur mon téléphone.',n:{m4:'Douze catégories serrées : illisible sur mon téléphone.',m3:'Un simple burger : je dois chercher.'}[c.menu]||'Le menu est peu pratique.',f:{m1:1,m2:1,m3:.6,m4:.2}[c.menu],p:15,cat:'navigabilité'},
+  {t:'Je retrouve mon panier',y:'Le panier est visible et il y a un compteur.',n:'Je ne vois pas mon panier : je ne sais pas où j’en suis.',f:{c1:1,c2:.8,c3:0}[c.cart],p:10,cat:'ergonomie'},
+  {t:'Je commande depuis mon téléphone',y:'Il y a une appli mobile.',n:'Pas d’appli : je commande mal depuis mon téléphone.',f:c.can.includes('mobile')?1:0,p:15,cat:'m-commerce'},
+  {t:'Je vois le prix, le stock et la livraison',y:'Tout est clair.',n:'Je ne vois pas tout de suite le prix, le stock ou la livraison.',f:{A:1,B:.4,C:0}[c.pr],p:10,cat:'fiche produit'},
+  {t:'Je trouve le bouton d’achat',y:'Le bouton est visible tout de suite.',n:'Le bouton est mal placé, ou on hésite entre trois boutons.',f:{A:1,B:.3,C:.3}[c.cta],p:15,cat:'ergonomie'},
+  {t:'La page se charge sans me perturber',y:'La bannière est claire.',n:c.hero==='h3'?'Une vidéo avec du son se lance toute seule : je ferme.':'La bannière est lourde ou peu utile.',f:{h1:1,h4:1,h5:.7,h2:.5,h3:0}[c.hero],p:10,cat:'ergonomie'},
+  {t:'Les produits vedettes sont disponibles',y:'Ils sont populaires et en stock.',n:'Un produit vedette est en rupture ou en fin de série.',f:feat?1:0,p:10,cat:'produits mis en avant'}]});
+ cl.push({nom:'Karim',age:38,profil:'Méfiant, il compare et n’achète que s’il se sent en sécurité.',k:[
+  {t:'Je veux un paiement sécurisé',y:'Le paiement sécurisé est annoncé.',n:'Rien sur la sécurité du paiement : je ne mets pas ma carte.',f:c.rea.includes('pay')?1:0,p:15,cat:'réassurance'},
+  {t:'Je veux savoir comment retourner un article',y:'Les conditions de retour sont claires.',n:'Je ne sais pas comment retourner : trop risqué.',f:(c.rea.includes('ret')||sav||c.rea.includes('faq')||c.can.includes('store'))?1:0,p:10,cat:'réassurance / facteurs sociaux'},
+  {t:'Je lis les avis avant d’acheter',y:'Les avis sont visibles et honnêtes.',n:c.rv==='B'?'Que des 5 étoiles : ça ne fait pas honnête.':'Je ne trouve pas d’avis vérifiés.',f:c.rv==='A'?1:(c.rv==='C'&&c.rea.includes('avis'))?.5:0,p:15,cat:'réassurance'},
+  {t:'Je veux une description précise',y:'La description est claire et complète.',n:'La description ne me donne pas assez d’infos.',f:eD.f,p:15,cat:'fiche produit',det:`Ta description : « ${cut(c.desc)} » → ${dets(eD)}`},
+  {t:'Je cherche les mentions légales et les CGV',y:'Les mentions obligatoires sont en bas de page.',n:'Je ne trouve pas les mentions légales ou les CGV : site peu fiable.',f:((c.foot.includes('legal')?1:0)+(c.foot.includes('cgv')?1:0))/2,p:10,cat:'réassurance'},
+  {t:'Je regarde comment la boutique répond aux mécontents',y:'La réponse à l’avis négatif est sérieuse : je fais confiance.',n:'La réponse à l’avis négatif ne me rassure pas.',f:eN.f,p:20,cat:'relation client',det:`Ta réponse à ${sh.avis.auteur} : « ${cut(c.rep1)} » → ${dets(eN)}`},
+  {t:'Je regarde aussi les réponses aux clients contents',y:'La boutique remercie ses clients.',n:'La réponse au client content est froide ou impersonnelle.',f:eV.f,p:15,cat:'relation client',det:`Ta réponse à ${sh.avis2.auteur} : « ${cut(c.rep2)} » → ${dets(eV)}`}]});
+ cl.push({nom:'Léa',age:16,profil:'Toujours sur les réseaux sociaux, sensible à l’ambiance.',k:[
+  {t:'J’aime l’ambiance du site',y:amb>=2.5?'Les couleurs, les formes et la police me ressemblent.':'L’ambiance est presque bonne.',n:'L’ambiance ne correspond pas bien à la marque.',f:amb/3,p:25,cat:'facteurs d’ambiance'},
+  {t:'Je suis les marques sur mon réseau préféré',y:'La boutique est là où je passe mon temps.',n:c.net==='fb'?'Facebook, c’est plutôt pour mes parents.':'La boutique n’est pas sur mes réseaux.',f:{insta:1,tiktok:1,fb:.5,linkedin:0}[c.net],p:10,cat:'réseaux sociaux'},
+  {t:'La publication me donne envie',y:'Courte, claire, avec le prix.',n:'La publication ne me donne pas envie.',f:eP.f,p:20,cat:'publication',det:`Ta publication : « ${cut(c.post)} » → ${dets(eP)}`},
+  {t:'Je veux acheter sans quitter l’appli',y:'Le bouton « Acheter » est dans la publication.',n:'Il faut quitter l’appli pour acheter : j’abandonne.',f:c.can.includes('social')?1:0,p:15,cat:'social commerce'},
+  {t:'Je veux de belles photos',y:'Plusieurs photos avec zoom.',n:c.ph==='C'?'La vidéo avec le son se lance toute seule.':'Une seule petite photo : je ne vois pas bien.',f:{A:0,B:1,C:.4}[c.ph],p:10,cat:'fiche produit'},
+  {t:'Le message du bandeau me donne envie',y:'L’offre est concrète.',n:'Le bandeau ne m’apprend rien.',f:eB.f,p:10,cat:'bandeau promotionnel',det:`Ton bandeau : « ${cut(c.ban)} » → ${dets(eB)}`},
+  {t:'Ça bouge, ça donne envie',y:'La bannière d’accueil est efficace.',n:'La bannière d’accueil ne m’accroche pas.',f:{h1:1,h4:.8,h2:.3,h3:.5,h5:.5}[c.hero],p:10,cat:'page d’accueil'}]});
+ cl.forEach(x=>{x.pts=Math.round(x.k.reduce((s,k)=>s+k.f*k.p,0));x.v=x.pts>=70?'buy':x.pts>=45?'hes':'quit';});
+ const extra=c.cr==='A'?sh.crossP:c.cr==='B'?20:0,base=sh.prod.p;
+ cl.forEach(x=>{x.panier=x.v==='buy'?base+extra:0;});
+ return{clients:cl,amb:Math.round(amb*10)/10,extra,baseP:base,global:Math.round(cl.reduce((s,x)=>s+x.pts,0)/3),nBuy:cl.filter(x=>x.v==='buy').length};}
+
+function renderTest(){
+ const r=evalSite(),sh=S.shop;S.last=r;
+ setSteps();
+ if(!S.demo&&!QP.has('galerie')){try{localStorage.setItem('boutique_fin',JSON.stringify({name:S.name,shop:S.shop.id,c:S.c,t0:S.t0,t1:S.t1||(S.t1=Date.now())}));}catch(e){}}
+ const CA=r.clients.reduce((s,x)=>s+x.panier,0);
+ const verdict={buy:'✅ ACHÈTE',hes:'🟠 HÉSITE puis abandonne son panier',quit:'❌ QUITTE LE SITE'};
+ const cards=r.clients.map(cl=>`<div class="client ${cl.v}"><h3>${cl.nom}, ${cl.age} ans</h3><p class="hint">${cl.profil}</p>
+ <div class="verdict">${verdict[cl.v]}${cl.v==='buy'?' · panier '+cl.panier+' €':''}</div>
+ <div><b>${cl.pts}/100</b> (seuil d’achat : 70)</div><div class="bar2"><i style="width:${cl.pts}%"></i></div>
+ ${cl.k.map(x=>{const k2=x.f>=.9?'y':x.f>=.3?'h':'n';return `<div class="crit ${k2}"><span class="m">${k2==='y'?'✔':k2==='h'?'~':'✘'}</span><span><b>${x.t}.</b> « ${k2==='y'?x.y:x.n} » <em style="color:#6a6a6a">(${x.cat})</em></span><span class="pt">${Math.round(x.f*x.p)}/${x.p}</span>${x.det?`<div class="det">${x.det}</div>`:''}</div>`;}).join('')}</div>`).join('');
+ const stars=r.nBuy===3?'🏆 Site validé : les 3 clients ont acheté !':r.nBuy===2?'👍 Presque : 2 clients sur 3 ont acheté.':r.nBuy===1?'🙂 Un seul client a acheté : il y a du travail.':'😬 Personne n’a acheté : on reprend le site.';
+ const type=S.c.can.includes('store')?'click and mortar (magasin + site)':'pure player (uniquement en ligne)';
+ const chans=[type,S.c.can.includes('mobile')?'m-commerce':null,S.c.can.includes('social')?'social commerce'+(S.c.net==='fb'?' (f-commerce)':''):null].filter(Boolean);
+ const ex=S.c.cr==='A'?'vente croisée':S.c.cr==='B'?'vente incitative':null;
+ const hist=S.hist.length>1?`<h3>Ton évolution</h3><table class="hist"><tr><th>Essai</th><th>Inès</th><th>Karim</th><th>Léa</th><th>Clients qui achètent</th></tr>${S.hist.map(h=>`<tr><td>${h.tries}</td><td>${h.pts[0]}</td><td>${h.pts[1]}</td><td>${h.pts[2]}</td><td>${h.nBuy}/3</td></tr>`).join('')}</table>`:'';
+ $('#app').innerHTML=`<div class="panel"><h2>Rapport des clients virtuels · ${sh.em} ${sh.nom}</h2>
+ <p class="lead">Site de ${esc(S.name)}</p><div class="big">${stars}</div>
+ <p>Chiffre d’affaires de la journée : <b>${CA} €</b>${ex&&r.nBuy?` · la ${ex} fait monter le panier à <b>${r.baseP+r.extra} €</b> au lieu de ${r.baseP} €`:''}.</p></div>
+ <div class="clients">${cards}</div>
+ <div class="panel"><h3>Ce que ton site utilise (vocabulaire du métier)</h3><div class="concepts">${chans.map(x=>`<span>${x}</span>`).join('')}${ex?`<span>${ex}</span>`:''}<span>facteurs d’ambiance : ${r.amb}/3 adaptés à la clientèle</span>${S.c.tools.includes('faq')||S.c.tools.includes('chat')?'<span>facteurs sociaux (FAQ, agent virtuel)</span>':''}<span>navigabilité · ergonomie</span><span>réassurance</span></div>
+ <div class="nav noprint"><span class="hint">Ton test est terminé : il n’y a qu’un seul essai. Visite ton site, puis télécharge ton récapitulatif.</span>
+ <span><button class="btn sec" id="visit">🌐 Visiter mon site</button> <button class="btn" id="save">💾 Télécharger mon récapitulatif (PDF)</button></span></div>
+ <p class="hint noprint">Le récapitulatif contient tes captures, tes textes et le résultat du test. Télécharge-le puis envoie-le comme demandé en classe.</p></div>`;
+ $('#visit').onclick=()=>go('visite');$('#save').onclick=saveRecap;}
+
+/* ============ NAVIGATION ============ */
+function go(step){S.step=step;window.scrollTo(0,0);
+ ({start:renderStart,accueil:renderAccueil,fiche:renderFiche,reseaux:renderReseaux,inter:renderInter,bilan:renderBilan,test:renderTest,visite:renderVisite}[step])();setSteps();}
+
+/* ============ VISITE DU SITE ============ */
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2300);}
+function visitBody(){const pg=S.visit.page,sh=S.shop;
+ if(pg==='fiche'&&S.visit.p&&S.visit.p!==sh.prod.n)return `<div class="hdrow">${logoHtml()}<div></div>${acts()}</div><div class="box" style="margin-top:20px">🚧 <b>${esc(S.visit.p)}</b> : cette fiche produit n’a pas été créée dans ce projet.<br><br><span data-go="home" style="text-decoration:underline">← Retour à l’accueil</span></div>`;
+ if(pg==='reseau')return `<div class="box" data-go="home">← Retour au site</div>`+reseauxHtml();
+ return {home:homeHtml,cat:catHtml,fiche:ficheHtml,aide:interHtml,panier:panierHtml}[pg]();}
+function visitUrl(){const sh=S.shop,pg=S.visit.page;return 'https://www.'+sh.url+({home:'',cat:'/'+norm(sh.cats[0]),fiche:'/produit/'+norm(sh.prod.n).replace(/ /g,'-'),aide:'/aide-et-avis',panier:'/panier',reseau:'  ·  publication sur le réseau social'}[pg]||'');}
+function mountVisit(root,backHtml){
+ root.innerHTML=`<div class="tb"><span>${backHtml}</span><span><button data-v="desk">🖥️ Ordinateur</button> <button data-v="mob">📱 Téléphone</button> <button data-v="reseau">📸 Voir la publication</button></span></div>
+ <div class="browser"><div class="bar"><span class="dots">●●●</span><span class="url" data-u></span></div><div class="viewport vbig" data-vp></div></div>`;
+ const vp=root.querySelector('[data-vp]'),u=root.querySelector('[data-u]');
+ const draw=top=>{const sc=vp.scrollTop;vp.innerHTML=`<div class="site live ${S.mobile&&S.visit.page!=='reseau'?'m':''}" style="${themeStyle()}">${visitBody()}</div>`;u.textContent=visitUrl();vp.scrollTop=top?0:sc;
+  root.querySelectorAll('[data-v="desk"],[data-v="mob"]').forEach(b=>b.classList.toggle('on',(b.dataset.v==='mob')===S.mobile));};
+ root.onclick=e=>{
+  const v=e.target.closest('[data-v]');if(v){if(v.dataset.v==='reseau'){S.visit.page='reseau';draw(1);}else{S.mobile=v.dataset.v==='mob';draw();}return;}
+  const g=e.target.closest('[data-go]');if(g&&root.contains(g)){S.visit.page=g.dataset.go;S.visit.p=g.dataset.p||null;draw(1);return;}
+  const a=e.target.closest('[data-act]');if(a){const t=a.dataset.act;
+   if(t==='add'){S.cartN++;toast('🛒 Produit ajouté au panier');if(S.c.cart==='c3'){S.visit.page='panier';draw(1);}else draw();}
+   else if(t==='chat')toast('💬 Agent virtuel : « Bonjour ! Comment puis-je vous aider ? »');
+   else if(t==='account')toast('👤 Espace client : non réalisé dans ce projet');
+   else if(t==='order'){S.cartN=0;toast('✅ Commande validée (simulation). Merci !');draw();}}};
+ draw(1);}
+function renderVisite(){S.visit={page:'home',p:null};S.cartN=0;S.mobile=false;
+ $('#app').innerHTML=`<div class="panel" style="max-width:1250px;margin:0 auto"><h2>Visite ton site</h2><p class="lead">Navigue comme un client : clique sur le menu, les produits, le panier… Passe en vue téléphone pour voir la version mobile.</p><div id="vroot"></div></div>`;
+ mountVisit($('#vroot'),'<button class="btn sec" id="vback">← Retour au rapport</button> <button class="btn" id="vsave">💾 Télécharger mon récapitulatif (PDF)</button>');
+ $('#vback').onclick=()=>go('test');$('#vsave').onclick=saveRecap;}
+
+/* ============ RÉCAPITULATIF À ENVOYER ============ */
+const labelOf=(list,v)=>{const o=list.find(x=>x.v===v);return o?o.t:'—';};
+function recapRows(){const c=S.c;return [
+ ['Couleurs',c.col?COL[c.col].l:'—'],['Formes',c.form?FORM[c.form].l:'—'],['Police',c.font?FONT[c.font].l:'—'],['Logo',labelOf(LOGO,c.logo)],
+ ['Bandeau promotionnel',labelOf(BANS,c.bans)],['Recherche',labelOf(SEARCH,c.srch)],['Menu',labelOf(MENU,c.menu)],['Compte et panier',labelOf(CART,c.cart)],
+ ['Bannière d’accueil',labelOf(HERO,c.hero)],['Produits mis en avant',c.feat.join(', ')],['Présentation des produits',labelOf(CARD,c.card)],
+ ['Réassurance',c.rea.map(v=>labelOf(REA,v)).join(' · ')],['Pied de page',c.foot.map(v=>labelOf(FOOT,v)).join(' · ')],
+ ['Photos',labelOf(PHO,c.ph)],['Prix, stock, livraison',labelOf(PRI,c.pr)],['Avis',labelOf(RVW,c.rv)],['Sous le produit',labelOf(CRS,c.cr)],['Bouton d’achat',labelOf(CTA,c.cta)],
+ ['Canaux de vente',c.can.map(v=>labelOf(CAN,v)).join(' · ')],['Réseau social',labelOf(NET,c.net)],['Outils d’interaction',c.tools.map(v=>labelOf(TOOLS,v)).join(' · ')]];}
+/* ============ RÉCAPITULATIF EN PDF ============ */
+const PW=595,PH=842,MG=46;
+const CP={'€':0x80,'‚':0x82,'„':0x84,'…':0x85,'‘':0x91,'’':0x92,'“':0x93,'”':0x94,'•':0x95,'–':0x96,'—':0x97,'™':0x99,'œ':0x9C,'Œ':0x8C};
+function pclean(s){let o='';s=String(s).replace(/✔/g,'OK ').replace(/✘/g,'X ').replace(/→/g,'->').replace(/−/g,'-').replace(/[\u00A0\u202F\u2009]/g,' ').replace(/\t/g,' ').replace(/\r/g,'');
+ for(const ch of s){const c=ch.codePointAt(0);if(ch==='\n'||(c>=32&&c<127)||(c>=160&&c<256)||CP[ch])o+=ch;}return o;}
+const penc=s=>{let o='';for(const ch of s){o+=CP[ch]?String.fromCharCode(CP[ch]):ch;}return o;};
+const pesc=s=>s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+function pdfBuild(caps){
+ const r=S.last||evalSite(),sh=S.shop,c=S.c;
+ const cx=document.createElement('canvas').getContext('2d');
+ const pages=[];let cur,y;
+ const newPage=()=>{cur={ops:[],im:[]};pages.push(cur);y=MG;};newPage();
+ const wd=(s,sz,b)=>{cx.font=(b?'bold ':'')+sz+'px Arial';return cx.measureText(s).width;};
+ const wrapT=(s,sz,b,mw)=>{const out=[];for(const para of pclean(s).split('\n')){let line='';for(const w of para.split(' ')){const t=line?line+' '+w:w;if(wd(t,sz,b)>mw&&line){out.push(line);line=w;}else line=t;}out.push(line);}return out;};
+ const need=h=>{if(y+h>PH-MG)newPage();};
+ const rgb=a=>a.map(v=>(v/255).toFixed(3)).join(' ');
+ const put=(s,x,yy,sz,b,col)=>cur.ops.push(`BT ${rgb(col||[0,0,0])} rg /${b?'F2':'F1'} ${sz} Tf ${x.toFixed(1)} ${(PH-yy-sz).toFixed(1)} Td (${pesc(penc(s))}) Tj ET`);
+ const rect=(x,yy,w,h,fill)=>cur.ops.push(`${rgb(fill)} rg ${x.toFixed(1)} ${(PH-yy-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+ const txt=(s,o={})=>{const sz=o.sz||10.5,mw=PW-2*MG-(o.ind||0);for(const ln of wrapT(s,sz,o.b,mw)){need(sz*1.4);put(ln,MG+(o.ind||0),y,sz,o.b,o.col);y+=sz*1.4;}y+=o.after??3;};
+ const h2=t=>{need(40);y+=8;put(t,MG,y,14,true,[31,56,100]);y+=18;rect(MG,y,PW-2*MG,1.2,[31,56,100]);y+=7;};
+ const h3=t=>{need(30);y+=4;put(t,MG,y,11,true,[31,56,100]);y+=15;};
+ const box=(s,fill=[243,246,251],bar=[31,56,100])=>{const lines=wrapT(s||'(vide)',10.5,false,PW-2*MG-18);let i=0;
+  while(i<lines.length){need(30);const room=Math.floor((PH-MG-y-8)/14.5);const part=lines.slice(i,i+Math.max(1,room));const h=part.length*14.5+8;
+   rect(MG,y,PW-2*MG,h,fill);rect(MG,y,3.5,h,bar);part.forEach((ln,k)=>put(ln,MG+12,y+4+k*14.5,10.5,false));y+=h+6;i+=part.length;}};
+ const kv=(k,v)=>{const lines=wrapT(v||'-',10,false,PW-2*MG-160);need(lines.length*14+4);rect(MG,y-1,150,lines.length*14+2,[238,243,251]);
+  wrapT(k,10,true,140).slice(0,1).forEach(l=>put(l,MG+4,y,10,true));lines.forEach((l,i)=>put(l,MG+158,y+i*14,10,false));y+=lines.length*14+4;};
+ const kw=(v,L)=>{const n=norm(v||'');const f=L.filter(x=>x[1].test(n)).map(x=>x[0]);txt('Mots du cours repérés : '+(f.length?f.join(', '):'aucun'),{sz:9,col:[90,90,90],after:6});};
+ const KA=[['ambiance',/ambiance/],['couleur',/couleur/],['police',/police/],['image',/image|illustr/],['musique',/musique/]],KS=[['navigabilité',/navigab/],['ergonomie',/ergonom/],['lisibilité',/lisib/],['accessibilité',/accessib/]],KO=[['FAQ',/faq/],['agent virtuel',/agent|chatbot|chat/],['avis',/avis/],['forum',/forum/]],KT=[['pure player',/pure player/],['click and mortar',/click/],['m-commerce',/m-commerce|mobile/],['social commerce',/social/]];
+ const mins=S.t0?Math.round(((S.t1||Date.now())-S.t0)/60000):0;
+ const V={buy:'Achète',hes:'Hésite puis abandonne',quit:'Quitte le site'};
+ // en-tête
+ put('Récapitulatif de '+S.name,MG,y,20,true,[31,56,100]);y+=28;
+ txt(`Boutique : ${sh.nom} · temps passé : ${mins} min · ${new Date().toLocaleDateString('fr-FR')}`,{sz:10,col:[90,90,90],after:8});
+ const lv=r.nBuy===3?[[230,244,234],[46,125,50]]:r.nBuy?[[255,244,224],[239,143,0]]:[[253,234,234],[198,40,40]];
+ need(64);rect(MG,y,PW-2*MG,52,lv[0]);rect(MG,y,4,52,lv[1]);
+ put(`${Math.round(r.nBuy/3*100)} % des clients ont acheté (${r.nBuy} sur 3)${r.nBuy===3?' : site validé':''}`,MG+14,y+9,15,true,lv[1]);
+ put(`Note moyenne du site : ${r.global}/100`,MG+14,y+31,10.5,false,[70,70,70]);y+=62;
+ h2('Résultat du test des clients');
+ r.clients.forEach(x=>txt(`${x.nom}, ${x.age} ans : ${x.pts}/100 - ${V[x.v]}`,{b:true,after:1}));y+=4;
+ // captures
+ h2('Mon site en images');
+ let any=false;
+ for(const cap of caps){if(!cap.cv)continue;any=true;
+  const W=cap.cv.width,Hh=cap.cv.height,dw=cap.mob?250:PW-2*MG;const k=dw/W;let top=0,first=true;
+  while(top<Hh){newPage();if(first){put(cap.t,MG,y,12,true,[31,56,100]);y+=18;first=false;}
+   const room=PH-MG-y-4,chunk=Math.min(Hh-top,Math.floor(room/k));
+   const cv=document.createElement('canvas');cv.width=W;cv.height=chunk;cv.getContext('2d').drawImage(cap.cv,0,top,W,chunk,0,0,W,chunk);
+   cur.im.push({d:cv.toDataURL('image/jpeg',.85).split(',')[1],w:W,h:chunk,x:MG,y:y,dw:dw,dh:chunk*k});top+=chunk;y=PH;}}
+ if(!any)txt('Les captures n’ont pas pu être générées par ce navigateur. Les textes et les choix ci-dessous restent complets.',{sz:10,col:[150,60,0]});
+ newPage();
+ h2('Mes textes');
+ h3('Message du bandeau promotionnel');box(c.ban);
+ h3('Description du produit ('+sh.prod.n+')');box(c.desc);
+ h3('Publication sur '+labelOf(NET,c.net).replace(/^\S+\s/,''));box(c.post);
+ h3('Réponse à '+sh.avis.auteur+' (avis '+sh.avis.note+' étoiles : « '+sh.avis.txt+' »)');box(c.rep1);
+ h3('Réponse à '+sh.avis2.auteur+' (avis '+sh.avis2.note+' étoiles : « '+sh.avis2.txt+' »)');box(c.rep2);
+ h2('Mes explications');
+ h3('Pourquoi cette ambiance ?');box(c.j_amb);kw(c.j_amb,KA);
+ h3('Pourquoi mon site est facile à utiliser');box(c.j_nav);kw(c.j_nav,KS);
+ h3('Message de vente complémentaire');box(c.vc);
+ h3('Mon type de commerce');box(c.typ);kw(c.typ,KT);
+ h3('Question et réponse de ma FAQ');box(c.faq);
+ h3('Premier message de l’agent virtuel');box(c.bot);
+ h2('Mon bilan avec le vocabulaire du cours');
+ h3('Facteurs d’ambiance');box(c.b_amb);kw(c.b_amb,KA);
+ h3('Facteurs de stylique');box(c.b_sty);kw(c.b_sty,KS);
+ h3('Facteurs sociaux');box(c.b_soc);kw(c.b_soc,KO);
+ h2('Détail des clients');
+ r.clients.forEach(x=>{h3(`${x.nom} : ${x.pts}/100`);x.k.forEach(k=>txt(`${k.f>=.9?'OK':k.f>=.3?'~ ':'X '}  ${k.t}  (${Math.round(k.f*k.p)}/${k.p})`,{sz:9.5,after:1,ind:6}));});
+ h2('Mes choix');recapRows().forEach(r2=>kv(r2[0],r2[1]));
+ // numéros de page
+ pages.forEach((pg,i)=>{cur=pg;put(`${S.name} · ${sh.nom} · page ${i+1}/${pages.length}`,MG,PH-30,8,false,[120,120,120]);});
+ // assemblage
+ const data=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,name:S.name,shop:sh.id,tries:1,c}))));
+ const objs=[];const add=s=>{objs.push(s);return objs.length;};
+ add('<< /Type /Catalog /Pages 2 0 R >>');add('PLACEHOLDER');
+ add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ add(`<< /Title (${pesc(penc(pclean('Récapitulatif '+S.name+' '+sh.nom)))}) /Keywords (SITEDATA:${data}) /Producer (Ouvre ta boutique en ligne) >>`);
+ const kids=[];
+ pages.forEach(pg=>{const names=[];
+  pg.im.forEach((im,i)=>{const bin=atob(im.d);const id=add(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>\nstream\n${bin}\nendstream`);
+   names.push([`Im${i}`,id]);pg.ops.push(`q ${im.dw.toFixed(1)} 0 0 ${im.dh.toFixed(1)} ${im.x} ${(PH-im.y-im.dh).toFixed(1)} cm /Im${i} Do Q`);});
+  const body=pg.ops.join('\n');const cid=add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
+  const pid=add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${names.map(n=>`/${n[0]} ${n[1]} 0 R`).join(' ')} >> >> /Contents ${cid} 0 R >>`);kids.push(pid);});
+ objs[1]=`<< /Type /Pages /Count ${kids.length} /Kids [${kids.map(k=>k+' 0 R').join(' ')}] >>`;
+ let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];
+ objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`;});
+ const xr=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xr}\n%%EOF`;
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u;}
+async function shotCv(pg,mob){
+ S.mobile=mob;const W=mob?420:1000;
+ const wrap=document.createElement('div');wrap.style.cssText=`position:fixed;left:-5000px;top:0;width:${W}px;background:#fff`;
+ const st=document.createElement('style');st.textContent=document.querySelector('style').textContent;
+ const site=document.createElement('div');site.className='site '+(mob&&pg!=='reseau'?'m':'');site.setAttribute('style',themeStyle());site.innerHTML=pageFor(pg);
+ wrap.appendChild(st);wrap.appendChild(site);document.body.appendChild(wrap);
+ const H=Math.min(Math.max(wrap.scrollHeight,300),2600);
+ const xml=new XMLSerializer().serializeToString(wrap.cloneNode(true)).replace(/^<div[^>]*>/,`<div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;background:#fff">`);
+ document.body.removeChild(wrap);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%">${xml}</foreignObject></svg>`;
+ const img=new Image();await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.drawImage(img,0,0);
+ cv.toDataURL('image/jpeg',.5);return cv;}
+async function saveRecap(){toast('⏳ Création du PDF…');const old=S.mobile;const caps=[];
+ for(const [pg,m,t] of [['home',false,'Page d’accueil'],['fiche',false,'Fiche produit'],['reseau',false,'Publication sur le réseau social'],['aide',false,'Relation client'],['home',true,'Accueil sur téléphone']]){
+  let cv=null;try{cv=await shotCv(pg,m);}catch(e){}caps.push({t,cv,mob:m});}
+ S.mobile=old;
+ const blob=new Blob([pdfBuild(caps)],{type:'application/pdf'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='Recap_'+(S.name||'eleve').trim().replace(/[^\wÀ-ÿ-]+/g,'_')+'_'+S.shop.id+'.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);toast('💾 PDF téléchargé');}
+
+/* ============ MODE PROF : auto-remplissage ============ */
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='p'){e.preventDefault();$('#teacher').classList.toggle('on');}
+ if($('#ov')&&$('#ov').classList.contains('on')){if(e.key==='Escape')$('#ov').classList.remove('on');if(e.key==='ArrowRight')stepOv(1);if(e.key==='ArrowLeft')stepOv(-1);}});
+function makeC(sh,mode){const st=sh.style;
+ const rnd=a=>a[Math.floor(Math.random()*a.length)],pick=(a,n)=>a.slice().sort(()=>Math.random()-.5).slice(0,n);const rv=[...'ABC'];
+ const best={col:st.c,form:st.f,font:st.p,logo:rnd(LOGO).v,bans:rnd(BANS).v,ban:'−15 % sur ta première commande avec le code BIENVENUE',srch:'s1',menu:'m2',cart:'c1',hero:'h1',card:rnd(CARD).v,
+  feat:sh.products.filter(p=>p.t==='best'||p.t==='new').slice(0,3).map(p=>p.n),rea:['pay','ret','avis'],rst:rnd(REASTYLE).v,foot:['faq','legal','cgv','contact'],
+  ph:'B',pr:'A',rv:'A',cr:'A',cta:'A',desc:`${sh.prod.n} : ${sh.carac.join(', ').toLowerCase()}. Pratique et confortable, il est idéal pour tous les jours.`,
+  can:['mobile','social'],net:'insta',post:`${sh.prod.em} ${sh.prod.n} est arrivé ! ${sh.prod.p} € seulement, achète-le directement ici ➡️ #${sh.tag} #nouveauté`,tools:['faq','chat'],
+  rep1:`Bonjour ${sh.avis.auteur}, nous sommes désolés pour ce problème. Nous vous contactons en message privé pour proposer un échange ou un remboursement rapide.`,
+  rep2:`Merci ${sh.avis2.auteur} pour ce super retour ! Ravis que ${sh.prod.n} vous plaise, à bientôt chez ${sh.nom} !`,
+  j_amb:`Les couleurs, la police et les formes correspondent à la clientèle de ${sh.nom} : ce sont des facteurs d’ambiance qui donnent envie de rester sur le site.`,
+  j_nav:`Le menu et la recherche permettent de trouver vite un produit : la navigabilité et l’ergonomie sont bonnes, même sur téléphone.`,
+  vc:`Pour aller avec ${sh.prod.n}, découvre aussi notre accessoire assorti. C’est une vente croisée car le produit complète l’achat.`,
+  typ:`Ma boutique est un site avec une application mobile (m-commerce) et un bouton d’achat sur le réseau (social commerce). Le client peut acheter partout.`,
+  faq:`Question : Comment retourner un article ?\nRéponse : Vous avez 30 jours pour le renvoyer gratuitement avec l’étiquette fournie.`,
+  bot:`Bonjour, je suis l’assistant de ${sh.nom}. Je peux vous aider pour la livraison, les retours ou le choix d’un produit.`,
+  b_amb:'Les couleurs et la police créent une ambiance adaptée aux clients et donnent une image sérieuse de la boutique.',
+  b_sty:'La navigabilité est simple grâce au menu et à la recherche, et l’ergonomie du panier facilite la commande.',
+  b_soc:'La FAQ et l’agent virtuel répondent aux questions, et les avis clients rassurent les futurs acheteurs.'};
+ const rand={col:rnd(Object.keys(COL)),form:rnd(Object.keys(FORM)),font:rnd(Object.keys(FONT)),logo:rnd(LOGO).v,bans:rnd(BANS).v,ban:'Bienvenue sur notre site',srch:rnd(SEARCH).v,menu:rnd(MENU).v,cart:rnd(CART).v,hero:rnd(HERO).v,card:rnd(CARD).v,
+  feat:pick(sh.products.map(p=>p.n),3),rea:pick(REA.map(x=>x.v),3),rst:rnd(REASTYLE).v,foot:pick(FOOT.map(x=>x.v),4),ph:rnd(rv),pr:rnd(rv),rv:rnd(rv),cr:rnd(rv),cta:rnd(rv),
+  desc:'Super produit, vous allez adorer, il est vraiment très bien.',can:pick(CAN.map(x=>x.v),2),net:rnd(NET).v,post:'Nouveau produit disponible, venez voir sur notre site.',tools:pick(TOOLS.map(x=>x.v),2),
+  rep1:'Votre avis est faux, vous avez mal lu la fiche.',rep2:'Ok merci.',j_amb:'Joli.',j_nav:'Facile.',vc:'Achetez aussi.',typ:'Site web.',faq:'Question ?',bot:'Salut.',b_amb:'Bien.',b_sty:'Bien.',b_soc:'Bien.'};
+ if(mode==='best')return best;if(mode==='rand')return rand;
+ const m=Object.assign({},best);pick(Object.keys(best),6).forEach(k=>m[k]=rand[k]);return m;}
+function autoFill(mode){
+ if(!S.shop){S.shop=SHOPS.sneak;S.name=S.name||'Test';}
+ S.demo=true;Object.assign(S.c,makeC(S.shop,mode));S.t0=S.t0||Date.now();go('test');}
+
+/* ============ GALERIE DE LA CLASSE ============ */
+const G={sites:[],page:'home',shop:LOCK?LOCK.id:'all',cols:3,sort:'score',view:[]};
+function cleanSite(o){const sh=SHOPS[o&&o.shop];if(!sh||!o.c)return null;
+ const c={col:null,form:null,font:null,logo:null,bans:null,ban:'',srch:null,menu:null,cart:null,hero:null,card:null,feat:[],rea:[],rst:null,foot:[],ph:null,pr:null,rv:null,cr:null,cta:null,desc:'',can:[],net:null,post:'',tools:[],rep1:'',rep2:'',j_amb:'',j_nav:'',vc:'',typ:'',faq:'',bot:'',b_amb:'',b_sty:'',b_soc:''};
+ const Ls={col:Object.keys(COL),form:Object.keys(FORM),font:Object.keys(FONT),logo:LOGO.map(x=>x.v),bans:BANS.map(x=>x.v),srch:SEARCH.map(x=>x.v),menu:MENU.map(x=>x.v),cart:CART.map(x=>x.v),hero:HERO.map(x=>x.v),card:CARD.map(x=>x.v),rst:REASTYLE.map(x=>x.v),ph:['A','B','C'],pr:['A','B','C'],rv:['A','B','C'],cr:['A','B','C'],cta:['A','B','C'],net:NET.map(x=>x.v)};
+ for(const k in Ls)c[k]=Ls[k].includes(o.c[k])?o.c[k]:null;
+ const A={feat:[sh.products.map(p=>p.n),3],rea:[REA.map(x=>x.v),3],foot:[FOOT.map(x=>x.v),4],can:[CAN.map(x=>x.v),2],tools:[TOOLS.map(x=>x.v),2]};
+ for(const k in A)c[k]=(Array.isArray(o.c[k])?o.c[k]:[]).filter(v=>A[k][0].includes(v)).slice(0,A[k][1]);
+ for(const k of ['ban','desc','post','rep1','rep2','j_amb','j_nav','vc','typ','faq','bot','b_amb','b_sty','b_soc'])c[k]=String(o.c[k]||'').slice(0,900);
+ return{name:String(o.name||'?').slice(0,40),shop:sh.id,tries:+o.tries||1,c};}
+function useSite(st){S.shop=SHOPS[st.shop];S.c=st.c;S.name=st.name;S.tries=st.tries;S.mobile=false;S.visit={page:'home',p:null};S.cartN=0;}
+const pageFor=pg=>({home:homeHtml,fiche:ficheHtml,reseau:reseauxHtml,aide:interHtml}[pg])();
+async function loadFiles(files){let n=0;for(const f of files){try{const t=await f.text();const m=t.match(/<script type="application\/json" id="site-data">([\s\S]*?)<\/script>/);const k=t.match(/\/Keywords \(SITEDATA:([A-Za-z0-9+\/=]+)\)/);const st=cleanSite(JSON.parse(k?decodeURIComponent(escape(atob(k[1]))):(m?m[1]:t)));if(st){G.sites.push(st);n++;}else toast('Fichier non reconnu : '+f.name);}catch(e){toast('Fichier illisible : '+f.name);}}
+ if(n)toast(n+' site(s) chargé(s)');drawGal();}
+function demoSites(){const names=['Alex','Sam','Nour','Jade','Malik','Inès'];const shs=LOCK?[LOCK]:[SHOPS.sneak,SHOPS.wave];
+ return names.map((n,i)=>{const sh=shs[i%shs.length];return{name:n,shop:sh.id,tries:1,c:makeC(sh,i<2?'best':'mix')};});}
+function drawGal(){
+ const g=$('#gal');const list=G.sites.filter(x=>G.shop==='all'||x.shop===G.shop);
+ list.forEach(st=>{useSite(st);st.res=evalSite();});
+ list.sort((a,b)=>G.sort==='score'?b.res.global-a.res.global:a.name.localeCompare(b.name));
+ const W0=g.clientWidth||1200,cw=(W0-(G.cols-1)*14)/G.cols,k=cw/1000,H=Math.round(760*k);
+ g.style.gridTemplateColumns=`repeat(${G.cols},1fr)`;
+ g.innerHTML=list.map((st,i)=>{useSite(st);
+  return `<div class="gcard" data-i="${i}"><div class="gh"><span><b>${esc(st.name)}</b> · ${SHOPS[st.shop].em}</span><span>${st.res.clients.map(c=>`<i class="dt ${c.v}"></i>`).join('')}<b>${st.res.global}</b></span></div>
+  <div class="gprev" style="height:${H}px"><div class="gin" style="width:1000px;transform:scale(${k})"><div class="site" style="${themeStyle()}">${pageFor(G.page)}</div></div></div></div>`;}).join('')||'<p class="hint">Aucun site chargé pour le moment.</p>';
+ G.view=list;g.querySelectorAll('.gcard').forEach(c=>c.onclick=()=>openOv(+c.dataset.i));
+ $('#gcount').textContent=list.length+' site(s) affiché(s). Clique sur un site pour le visiter.';}
+let ovI=0;
+function openOv(i){ovI=i;$('#ov').classList.add('on');showOv();}
+function stepOv(d){if(!G.view.length)return;ovI=(ovI+d+G.view.length)%G.view.length;showOv();}
+function showOv(){const st=G.view[ovI];useSite(st);const c=st.c,sh=SHOPS[st.shop];
+ $('#ovt').textContent=`${st.name} · ${sh.nom} · ${st.res.global}/100 · ${st.res.nBuy}/3 achètent`;
+ mountVisit($('#ovroot'),'');
+ $('#ovroot').insertAdjacentHTML('beforeend',`<details style="margin-top:10px"><summary><b>Textes écrits par l’élève</b></summary><p><b>Bandeau :</b> ${esc(c.ban)}</p><p><b>Description :</b> ${esc(c.desc)}</p><p><b>Publication :</b> ${esc(c.post)}</p><p><b>Réponse à ${sh.avis.auteur} :</b> ${esc(c.rep1)}</p><p><b>Réponse à ${sh.avis2.auteur} :</b> ${esc(c.rep2)}</p><p><b>Justif. ambiance :</b> ${esc(c.j_amb)}</p><p><b>Justif. navigation :</b> ${esc(c.j_nav)}</p><p><b>Vente complémentaire :</b> ${esc(c.vc)}</p><p><b>Type de commerce :</b> ${esc(c.typ)}</p><p><b>FAQ :</b> ${esc(c.faq)}</p><p><b>Agent virtuel :</b> ${esc(c.bot)}</p><p><b>Bilan :</b> ${esc(c.b_amb)} / ${esc(c.b_sty)} / ${esc(c.b_soc)}</p></details>`);}
+function renderGalerie(){
+ document.querySelector('header.top h1').textContent='📊 Galerie de la classe';$('#steps').style.display='none';['#pName','#pShop','#pTry','#pTime'].forEach(x=>{const e=$(x);if(e)e.style.display='none';});
+ const opt=(arr,cur)=>arr.map(a=>`<option value="${a[0]}" ${String(cur)===String(a[0])?'selected':''}>${a[1]}</option>`).join('');
+ $('#app').innerHTML=`<div class="panel"><h2>Comparer les sites de la classe</h2><p class="lead">Charge les récapitulatifs des élèves (plusieurs fichiers d’un coup), compare la même page côte à côte, puis clique sur un site pour le visiter.</p>
+ <div class="gtools"><div><label>Récapitulatifs des élèves</label><input type="file" id="gfiles" multiple accept=".pdf,.html,.json"></div>
+ <div><label>Page affichée</label><select id="gpage">${opt([['home','Accueil'],['fiche','Fiche produit'],['reseau','Publication'],['aide','Relation client']],G.page)}</select></div>
+ <div><label>Boutique</label><select id="gshop">${opt([['all','Toutes']].concat(Object.values(SHOPS).map(x=>[x.id,x.nom])),G.shop)}</select></div>
+ <div><label>Colonnes</label><select id="gcols">${opt([[2,'2'],[3,'3'],[4,'4'],[5,'5']],G.cols)}</select></div>
+ <div><label>Tri</label><select id="gsort">${opt([['score','Meilleur score'],['name','Prénom']],G.sort)}</select></div>
+ <button class="btn sec" id="gdemo">Générer 6 sites de démonstration</button></div><div id="gcount" class="hint"></div><div id="gal" class="ggrid"></div></div>
+ <div class="ov" id="ov"><div class="ovin"><div class="ovh"><button class="btn sec" id="ovp">◀</button><b id="ovt"></b><button class="btn sec" id="ovn">▶</button><button class="btn" id="ovc">✕ Fermer</button></div><div id="ovroot"></div></div></div>`;
+ $('#gfiles').onchange=e=>loadFiles(e.target.files);
+ $('#gpage').onchange=e=>{G.page=e.target.value;drawGal();};$('#gshop').onchange=e=>{G.shop=e.target.value;drawGal();};
+ $('#gcols').onchange=e=>{G.cols=+e.target.value;drawGal();};$('#gsort').onchange=e=>{G.sort=e.target.value;drawGal();};
+ $('#gdemo').onclick=()=>{G.sites=G.sites.concat(demoSites());drawGal();};
+ $('#ovc').onclick=()=>$('#ov').classList.remove('on');$('#ovp').onclick=()=>stepOv(-1);$('#ovn').onclick=()=>stepOv(1);
+ window.addEventListener('resize',()=>{if(G.sites.length)drawGal();});
+ drawGal();}
+
+function boot(){
+ if(QP.has('galerie'))return renderGalerie();
+ if(QP.has('reset')){try{localStorage.removeItem('boutique_fin');}catch(e){}}
+ let sv=null;try{sv=JSON.parse(localStorage.getItem('boutique_fin')||'null');}catch(e){}
+ if(sv&&SHOPS[sv.shop]){S.name=sv.name;S.shop=SHOPS[sv.shop];Object.assign(S.c,sv.c);S.t0=sv.t0;S.t1=sv.t1;go('test');}
+ else go('start');}
+boot();
+</script>
+</body>
+</html>
