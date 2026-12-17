@@ -351,7 +351,8 @@ function multi(key,max,label,chip,hint,opts,shufKey,cols){
  return `<div class="block"><h3>${label}<span class="chip">${chip}</span> <span class="count" id="cnt-${key}">${S.c[key].length}/${max}</span></h3><p class="hint">${hint}</p>
  <div class="opts ${cols?'cols'+cols:'cols2'}" data-key="${key}" data-type="multi" data-max="${max}">${list.map(o=>`<button type="button" class="opt ${S.c[key].includes(o.v)?'sel':''}" data-v="${o.v}">${o.t}${o.d?`<small>${o.d}</small>`:''}</button>`).join('')}</div></div>`;}
 function area(key,label,chip,hint,ph,min){return `<div class="block"><h3>${label}<span class="chip">${chip}</span></h3><p class="hint">${hint}</p>
- <textarea data-area="${key}" placeholder="${ph}">${esc(S.c[key])}</textarea><div class="cc" id="cc-${key}">${S.c[key].length} caractères</div></div>`;}
+ <textarea data-area="${key}" data-min="${min||0}" data-lab="${esc(label)}" placeholder="${ph}">${esc(S.c[key])}</textarea><div class="cc" id="cc-${key}">${ccTxt(S.c[key].length,min)}</div></div>`;}
+function ccTxt(n,min){return min?(n>=min?`${n} caractères ✔`:`${n} / ${min} caractères minimum`):`${n} caractères`;}
 
 function renderStart(){
  if(LOCK)S.shop=LOCK;
@@ -359,8 +360,8 @@ function renderStart(){
  $('#app').innerHTML=`<div class="panel" style="max-width:900px;margin:0 auto">
  <h2>Tu es webmaster freelance</h2>
  <p>Un(e) gérant(e) de boutique te confie la création de son site de vente en ligne. C’est <b>toi qui décides de tout</b> : logo, couleurs, menu, bannières, produits, textes, réponses aux clients. Le site se construit en direct sur la partie droite de l’écran.</p>
- <p>À la fin, <b>3 clients virtuels</b> visitent ton site. Chacun a ses habitudes et ses exigences. Ton but : <b>que les 3 achètent</b>. Sinon, tu corriges et tu relances le test.</p>
- <div class="brief"><b>Planning conseillé (45 min) :</b> accueil 12 min · fiche produit 10 min · canaux et réseaux 8 min · relation client 9 min · test et corrections 6 min.</div>
+ <p>À la fin, <b>3 clients virtuels</b> visitent ton site. Chacun a ses habitudes et ses exigences. Ton but : <b>que les 3 achètent</b>. Attention : <b>tu n’as qu’un seul essai</b>. Relis bien ton site avant de valider, tu ne pourras pas le modifier après le test.</p>
+ <div class="brief"><b>Planning conseillé (environ 40 min) :</b> accueil 10 min · fiche produit 8 min · canaux et réseaux 6 min · relation client 7 min · bilan 4 min · test, visite et envoi du récapitulatif 5 min.</div>
  <div class="block"><h3>Ton prénom</h3><input type="text" id="inName" placeholder="Ton prénom" value="${esc(S.name)}"></div>
  <div class="block"><h3>${LOCK?'Ta boutique':'Choisis ta boutique'}</h3>${LOCK?`<div class="brief" style="font-size:16px"><b>${LOCK.em} ${LOCK.nom}</b> · vente de ${LOCK.tag} · clientèle : ${LOCK.cible}</div>`:''}<div class="shops" style="${LOCK?'display:none':''}">${Object.values(SHOPS).map(s=>`<button type="button" class="opt shopcard ${S.shop&&S.shop.id===s.id?'sel':''}" data-shop="${s.id}"><div class="em">${s.em}</div><b>${s.nom}</b><small>Vente de ${s.tag}</small><small>Clientèle : ${s.cible}</small></button>`).join('')}</div></div>
  <div class="nav"><span class="msg" id="msg"></span><button class="btn" id="goBtn">Ouvrir ma boutique →</button></div></div>`;
@@ -376,7 +377,10 @@ function layout(title,lead,controls,nextLabel,prevStep,nextStep,ready){
  <div class="browser"><div class="bar"><span class="dots">●●●</span><span class="url" id="url"></span></div><div class="viewport" id="prev-area"></div></div></div></div>`;
  bind();
  if(prevStep)$('#prev').onclick=()=>go(prevStep);
- $('#next').onclick=()=>{const m=ready();if(m){$('#msg').textContent=m;return;}go(nextStep);};
+ $('#next').onclick=()=>{
+  for(const t of document.querySelectorAll('[data-area]')){const mn=+t.dataset.min||0;if(t.value.trim().length<mn){t.style.outline='3px solid #c0392b';t.scrollIntoView({block:'center',behavior:'smooth'});
+   $('#msg').textContent='Texte trop court : « '+t.dataset.lab+' » (encore '+(mn-t.value.trim().length)+' caractères).';return;}}
+  const m=ready();if(m){$('#msg').textContent=m;return;}go(nextStep);};
  $('#bdesk').onclick=()=>{S.mobile=false;$('#bdesk').classList.add('on');$('#bmob').classList.remove('on');refresh();};
  $('#bmob').onclick=()=>{S.mobile=true;$('#bmob').classList.add('on');$('#bdesk').classList.remove('on');refresh();};
  refresh();}
@@ -392,7 +396,7 @@ function bind(){
     g.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',a.includes(x.dataset.v)));
     const c=$('#cnt-'+key);if(c)c.textContent=a.length+'/'+max;}
    if($('#msg'))$('#msg').textContent='';refresh(key);});});
- document.querySelectorAll('[data-area]').forEach(t=>t.oninput=()=>{S.c[t.dataset.area]=t.value;$('#cc-'+t.dataset.area).textContent=t.value.length+' caractères';refresh(t.dataset.area);});}
+ document.querySelectorAll('[data-area]').forEach(t=>t.oninput=()=>{S.c[t.dataset.area]=t.value;$('#cc-'+t.dataset.area).textContent=ccTxt(t.value.length,+t.dataset.min);t.style.outline='';refresh(t.dataset.area);});}
 
 /* ---------- aperçu ---------- */
 function themeStyle(){const c=S.c,st=[];
@@ -516,43 +520,43 @@ function renderAccueil(){const sh=S.shop;
  ${multi('rea',3,'Éléments de réassurance','Réassurance','Le client ne voit pas le produit en vrai. Tu as la place pour 3 éléments.',REA,'rea')}
  ${radio('rst','Présentation de la réassurance','Page d’accueil','',REASTYLE,null,3)}
  ${multi('foot',4,'Pied de page','Mentions obligatoires','4 liens maximum. Certaines mentions sont obligatoires pour un site marchand.',FOOT,'foot')}
- ${area('j_amb','Justifie l’ambiance de ton site','Rédaction','En 2 ou 3 phrases : pourquoi ces couleurs, ces formes, cette police et ce logo conviennent-ils à la clientèle de '+sh.nom+' ? Utilise les mots « facteurs d’ambiance ».','Ex. : J’ai choisi … parce que …',60)}
- ${area('j_nav','Explique pourquoi ton site est facile à utiliser','Rédaction','En 2 ou 3 phrases : en quoi ton menu, ta recherche et ton panier rendent-ils la navigation simple, surtout sur téléphone ? Utilise les mots « navigabilité » et « ergonomie ».','Ex. : Le client trouve … grâce à …',60)}`;
+ ${area('j_amb','Justifie l’ambiance de ton site','Rédaction','En 2 ou 3 phrases : pourquoi ces couleurs, ces formes, cette police et ce logo conviennent-ils à la clientèle de '+sh.nom+' ?','Ex. : J’ai choisi … parce que …',40)}
+ ${area('j_nav','Explique pourquoi ton site est facile à utiliser','Rédaction','En 2 ou 3 phrases : en quoi ton menu, ta recherche et ton panier rendent-ils la navigation simple, surtout sur téléphone ?','Ex. : Le client trouve … grâce à …',40)}`;
  layout('Page 1 · L’accueil de '+sh.nom,'Construis la vitrine de ton site. Tout se place au bon endroit, à droite.',ctrl,'Page suivante →',null,'fiche',()=>{
   const c=S.c;for(const k of ['col','form','font','logo','bans','srch','menu','cart','hero','card','rst'])if(!c[k])return'Il reste des choix à faire (regarde les cadres en pointillés à droite).';
   if(c.ban.trim().length<8)return'Écris le message du bandeau.';if(c.feat.length!==3)return'Choisis exactement 3 produits à mettre en avant.';
-  if(c.rea.length!==3)return'Choisis exactement 3 éléments de réassurance.';if(c.foot.length!==4)return'Choisis exactement 4 liens pour le pied de page.';if(c.j_amb.trim().length<60||c.j_nav.trim().length<60)return'Écris tes deux justifications (2 phrases chacune).';return'';});}
+  if(c.rea.length!==3)return'Choisis exactement 3 éléments de réassurance.';if(c.foot.length!==4)return'Choisis exactement 4 liens pour le pied de page.';if(c.j_amb.trim().length<40||c.j_nav.trim().length<40)return'Écris tes deux justifications (2 phrases chacune).';return'';});}
 function renderFiche(){const sh=S.shop;
  const ctrl=`<div class="brief"><b>Produit vedette :</b> ${sh.prod.em} ${sh.prod.n}, ${sh.prod.p} €.<br><b>Fiche technique du fabricant :</b> ${sh.carac.join(' · ')}.</div>
  ${radio('ph','Photos','Fiche produit','',PHO,'ph')}${radio('pr','Prix, stock et livraison','Fiche produit','',PRI,'pr')}
  ${area('desc','Écris la description du produit','Rédaction','Avec tes mots, donne envie d’acheter ET informe avec la fiche technique (2 à 3 phrases).','Ex. : …',40)}
  ${radio('rv','Avis clients','Réassurance','',RVW,'rv')}${radio('cr','Sous le produit','Vente croisée ou incitative','',CRS,'cr')}${radio('cta','Bouton d’achat','Ergonomie','',CTA,'cta')}
- ${area('vc','Écris le message de vente complémentaire','Rédaction','Sous la fiche, quel autre produit proposes-tu au client ? Écris le message exact qui s’affichera, puis précise s’il s’agit d’une vente croisée ou d’une vente incitative et pourquoi (2 phrases).','Ex. : Pour aller avec … , découvre …',60)}`;
+ ${area('vc','Écris le message de vente complémentaire','Rédaction','Sous la fiche, quel autre produit proposes-tu au client ? Écris le message exact qui s’affichera, puis précise s’il s’agit d’une vente croisée ou d’une vente incitative et pourquoi (2 phrases).','Ex. : Pour aller avec … , découvre …',40)}`;
  layout('Page 2 · La fiche produit : '+sh.prod.n,'La page qui doit décider le client à acheter.',ctrl,'Page suivante →','accueil','reseaux',()=>{
-  const c=S.c;for(const k of ['ph','pr','rv','cr','cta'])if(!c[k])return'Il reste des blocs sans choix.';if(c.desc.trim().length<40)return'Écris une description d’au moins 2 phrases.';if(c.vc.trim().length<60)return'Écris ton message de vente complémentaire (2 phrases).';return'';});}
+  const c=S.c;for(const k of ['ph','pr','rv','cr','cta'])if(!c[k])return'Il reste des blocs sans choix.';if(c.desc.trim().length<40)return'Écris une description d’au moins 2 phrases.';if(c.vc.trim().length<40)return'Écris ton message de vente complémentaire (2 phrases).';return'';});}
 function renderReseaux(){
  const ctrl=`${multi('can',2,'Où vendre en plus du site ?','Types de commerce','Ton budget te permet 2 canaux supplémentaires sur 3.',CAN,'can',1)}
  ${radio('net','Sur quel réseau social publier ?','Réseaux sociaux','Choisis celui où se trouve ta clientèle.',NET,'net',2)}
  ${area('post','Écris ta publication','Rédaction','Une publication courte qui donne envie, avec le produit, le prix et un appel à l’achat. Tu peux ajouter des #hashtags et des emojis.','Ex. : …',20)}
- ${area('typ','Quel type de commerce est ta boutique ?','Types de commerce','Avec tes 2 canaux, donne le nom des types de commerce de ta boutique (pure player, click and mortar, m-commerce, social commerce…) et explique en 2 phrases ce que ça change pour le client.','Ex. : Ma boutique est … , donc le client peut …',70)}`;
+ ${area('typ','Quel type de commerce est ta boutique ?','Types de commerce','Avec tes 2 canaux, donne le nom des types de commerce de ta boutique et explique en 2 phrases ce que ça change pour le client.','Ex. : Ma boutique est … , donc le client peut …',45)}`;
  layout('Page 3 · Canaux de vente et réseaux sociaux','Choisis où ton client peut acheter, puis prépare une publication.',ctrl,'Page suivante →','fiche','inter',()=>{
-  const c=S.c;if(c.can.length!==2)return'Choisis exactement 2 canaux.';if(!c.net)return'Choisis un réseau social.';if(c.post.trim().length<20)return'Écris ta publication.';if(c.typ.trim().length<70)return'Explique le type de commerce de ta boutique (2 phrases).';return'';});}
+  const c=S.c;if(c.can.length!==2)return'Choisis exactement 2 canaux.';if(!c.net)return'Choisis un réseau social.';if(c.post.trim().length<20)return'Écris ta publication.';if(c.typ.trim().length<45)return'Explique le type de commerce de ta boutique (2 phrases).';return'';});}
 function renderInter(){const sh=S.shop,a=sh.avis,a2=sh.avis2;
  const ctrl=`${multi('tools',2,'Outils d’interaction','Facteurs sociaux','Tu as la place pour 2 outils sur le site.',TOOLS,'tools',1)}
  ${area('rep1',`Réponds à ${a.auteur} (avis ${a.note} étoiles)`,'Relation client',`« ${esc(a.txt)} »`,'Ta réponse…',25)}
  ${area('rep2',`Réponds à ${a2.auteur} (avis ${a2.note} étoiles)`,'Relation client',`« ${esc(a2.txt)} »`,'Ta réponse…',25)}
- ${area('faq','Rédige une question de la FAQ avec sa réponse','Facteurs sociaux','Choisis une question que se pose vraiment un client de '+sh.nom+' (livraison, retour, paiement, taille ou compatibilité…), écris-la, puis réponds clairement.','Question : …\nRéponse : …',80)}
- ${area('bot','Écris le premier message de l’agent virtuel','Facteurs sociaux','Le chatbot accueille le client. Écris son message de bienvenue : il se présente, propose 2 ou 3 sujets d’aide et reste poli.','Ex. : Bonjour, je suis …',60)}`;
+ ${area('faq','Rédige une question de la FAQ avec sa réponse','Facteurs sociaux','Choisis une question que se pose vraiment un client de '+sh.nom+' (livraison, retour, paiement, taille ou compatibilité…), écris-la, puis réponds clairement.','Question : …\nRéponse : …',50)}
+ ${area('bot','Écris le premier message de l’agent virtuel','Facteurs sociaux','Le chatbot accueille le client. Écris son message de bienvenue : il se présente, propose 2 ou 3 sujets d’aide et reste poli.','Ex. : Bonjour, je suis …',40)}`;
  layout('Page 4 · Relation client','Le site doit aussi dialoguer avec ses clients, surtout quand ils sont mécontents.',ctrl,'Dernière page : le bilan →','reseaux','bilan',()=>{
-  const c=S.c;if(c.tools.length!==2)return'Choisis exactement 2 outils.';if(c.rep1.trim().length<25||c.rep2.trim().length<25)return'Écris tes deux réponses (au moins une phrase chacune).';if(c.faq.trim().length<80)return'Écris la question et la réponse de ta FAQ.';if(c.bot.trim().length<60)return'Écris le message de l’agent virtuel.';return'';});}
+  const c=S.c;if(c.tools.length!==2)return'Choisis exactement 2 outils.';if(c.rep1.trim().length<25||c.rep2.trim().length<25)return'Écris tes deux réponses (au moins une phrase chacune).';if(c.faq.trim().length<50)return'Écris la question et la réponse de ta FAQ.';if(c.bot.trim().length<40)return'Écris le message de l’agent virtuel.';return'';});}
 
 function renderBilan(){const sh=S.shop;
  const ctrl=`<div class="brief"><b>Dernière étape avant le test.</b> Relis ton site à droite, puis fais le bilan avec le vocabulaire du cours. <b>Tu n’as qu’un seul essai</b> : après avoir validé, tu ne pourras plus modifier ton site.</div>
- ${area('b_amb','Facteurs d’ambiance','Bilan','Cite 2 éléments de ton site qui relèvent des facteurs d’ambiance (couleur, musique, police, illustrations, images) et explique l’effet recherché sur le client.','Ex. : …',80)}
- ${area('b_sty','Facteurs de stylique','Bilan','Cite 2 éléments de ton site qui relèvent de la stylique (navigabilité, ergonomie, lisibilité, accessibilité) et explique ce qu’ils apportent au client.','Ex. : …',80)}
- ${area('b_soc','Facteurs sociaux','Bilan','Cite 1 ou 2 éléments de ton site qui relèvent des facteurs sociaux (forum, FAQ, agent virtuel, avis) et explique comment ils rassurent ou aident le client.','Ex. : …',80)}`;
+ ${area('b_amb','Facteurs d’ambiance','Bilan','Cite 2 éléments de ton site qui relèvent des facteurs d’ambiance et explique l’effet recherché sur le client.','Ex. : …',50)}
+ ${area('b_sty','Facteurs de stylique','Bilan','Cite 2 éléments de ton site qui relèvent de la stylique et explique ce qu’ils apportent au client.','Ex. : …',50)}
+ ${area('b_soc','Facteurs sociaux','Bilan','Cite 1 ou 2 éléments de ton site qui relèvent des facteurs sociaux et explique comment ils rassurent ou aident le client.','Ex. : …',50)}`;
  layout('Page 5 · Le bilan de ton site','Tu es webmaster : explique tes choix avec les mots du cours.',ctrl,'🚀 Valider mon site et lancer le test (un seul essai)','inter','test',()=>{
-  const c=S.c;if(c.b_amb.trim().length<80||c.b_sty.trim().length<80||c.b_soc.trim().length<80)return'Réponds aux trois questions du bilan (2 phrases chacune).';
+  const c=S.c;if(c.b_amb.trim().length<50||c.b_sty.trim().length<50||c.b_soc.trim().length<50)return'Réponds aux trois questions du bilan (2 phrases chacune).';
   if(!S.demo&&!confirm('Tu as un seul essai. Après avoir validé, tu ne pourras plus modifier ton site. Valider ?'))return'Tu peux encore relire ton site avant de valider.';return'';});}
 
 /* ============ ÉVALUATION ============ */
@@ -613,7 +617,7 @@ function renderTest(){
  <div class="verdict">${verdict[cl.v]}${cl.v==='buy'?' · panier '+cl.panier+' €':''}</div>
  <div><b>${cl.pts}/100</b> (seuil d’achat : 70)</div><div class="bar2"><i style="width:${cl.pts}%"></i></div>
  ${cl.k.map(x=>{const k2=x.f>=.9?'y':x.f>=.3?'h':'n';return `<div class="crit ${k2}"><span class="m">${k2==='y'?'✔':k2==='h'?'~':'✘'}</span><span><b>${x.t}.</b> « ${k2==='y'?x.y:x.n} » <em style="color:#6a6a6a">(${x.cat})</em></span><span class="pt">${Math.round(x.f*x.p)}/${x.p}</span>${x.det?`<div class="det">${x.det}</div>`:''}</div>`;}).join('')}</div>`).join('');
- const stars=r.nBuy===3?'🏆 Site validé : les 3 clients ont acheté !':r.nBuy===2?'👍 Presque : 2 clients sur 3 ont acheté.':r.nBuy===1?'🙂 Un seul client a acheté : il y a du travail.':'😬 Personne n’a acheté : on reprend le site.';
+ const stars=r.nBuy===3?'🏆 Site validé : les 3 clients ont acheté !':r.nBuy===2?'👍 Presque : 2 clients sur 3 ont acheté.':r.nBuy===1?'🙂 Un seul client a acheté : regarde ci-dessous ce qui les a fait hésiter.':'😬 Personne n’a acheté : regarde ci-dessous ce qui les a fait partir.';
  const type=S.c.can.includes('store')?'click and mortar (magasin + site)':'pure player (uniquement en ligne)';
  const chans=[type,S.c.can.includes('mobile')?'m-commerce':null,S.c.can.includes('social')?'social commerce'+(S.c.net==='fb'?' (f-commerce)':''):null].filter(Boolean);
  const ex=S.c.cr==='A'?'vente croisée':S.c.cr==='B'?'vente incitative':null;
